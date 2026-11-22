@@ -50,7 +50,7 @@ nav a:hover, .footer-links a:hover { color: white; text-decoration: underline; }
 .lime { background: var(--acid); color: var(--ink); }
 .lime:hover { background: #edffb8; }
 .lab { padding-block: clamp(3.5rem, 6.5vw, 7rem); }
-.lab-layout, .specs-layout { display: grid; grid-template-columns: minmax(0,.77fr) minmax(0,1.23fr); gap: clamp(2rem, 6vw, 6.5rem); align-items: center; }
+.lab-layout, .lightroom-layout, .specs-layout { display: grid; grid-template-columns: minmax(0,.77fr) minmax(0,1.23fr); gap: clamp(2rem, 6vw, 6.5rem); align-items: center; }
 .lab-copy .eyebrow { color: #496046; }
 .lab-copy h2 { margin: 1rem 0; }
 .lab-copy > p:not(.eyebrow), .stages p { max-width: 37ch; line-height: 1.65; color: #445044; }
@@ -88,6 +88,22 @@ nav a:hover, .footer-links a:hover { color: white; text-decoration: underline; }
 .planes i { transform: rotate(-24deg) skewX(30deg) scale(.85); }
 .split i:first-child { top: .3rem; left: 0; width: 2.6rem; height: 1.6rem; background: linear-gradient(90deg, #c8d9b9 50%, transparent 50%); }
 .split i::after { content: ""; position: absolute; top: -.2rem; bottom: -.2rem; left: 50%; border-left: 2px solid #355c42; }
+.lightroom { background: #e4eadf; padding-block: clamp(3.5rem, 6vw, 6rem); }
+.lightroom-layout { align-items: start; }
+.lightroom .eyebrow { color: #496046; }
+.lightroom h2 { margin: .85rem 0 1.2rem; }
+.lightroom h2 em { display: block; color: #31563f; }
+.lightroom header p:not(.eyebrow) { max-width: 38ch; }
+.lightroom p, .lightroom li { color: #39493e; line-height: 1.6; }
+.lightroom details { margin-top: 1rem; }
+.lightroom summary { width: fit-content; cursor: pointer; color: #274e35; font-weight: 600; }
+.lightroom details p { margin-top: .5rem; }
+.lightroom-methods > div { padding-block: 1.2rem; border-top: 1px solid #a5b3a4; }
+.lightroom-methods > div:last-child { padding-bottom: 0; }
+.lightroom-methods h3 { margin: 0 0 .5rem; font-size: 1.35rem; letter-spacing: -.035em; line-height: 1.25; }
+.lightroom-methods ul { margin: .65rem 0; padding-left: 1.25rem; }
+.lightroom-methods li + li { margin-top: .4rem; }
+.lightroom strong { color: #213a2b; }
 .specs { background: #18241d; color: var(--paper); padding-block: clamp(3.5rem, 6vw, 6rem); }
 .specs-layout { align-items: start; }
 .specs .eyebrow { margin-bottom: .8rem; color: var(--faded); }
@@ -121,14 +137,17 @@ dd { color: #d0dbcf; }
   nav { gap: 1rem; }
   .hero-copy { max-width: 52%; }
   .hero-inner { min-height: 30rem; }
-  .lab-layout, .specs-layout { gap: 2rem; }
+  .lab-layout, .lightroom-layout, .specs-layout { gap: 2rem; }
   .stages { gap: 1.5rem; }
   .get-layout { align-items: start; flex-direction: column; gap: 1.5rem; }
+  .home .masthead-inner { flex-wrap: wrap; gap: .45rem 1rem; padding-block: .7rem; }
+  .home .nav-get { margin-left: auto; }
+  .home nav { order: 1; flex-basis: 100%; flex-wrap: wrap; margin: 0; gap: .2rem clamp(.7rem, 3vw, 1.5rem); }
+  .home nav a { font-size: .85rem; }
 }
 @media (max-width: 42rem) {
   .wrap { width: 89%; }
-  .home nav, .support { display: none; }
-  .nav-get { margin-left: auto; }
+  .support { display: none; }
   .hero-inner { min-height: auto; padding: 2.6rem 0 57vw; }
   .hero-copy { max-width: 100%; }
   .hero h1 { font-size: clamp(4.05rem, 14vw, 5.25rem); margin-block: .75rem 1rem; }
@@ -138,8 +157,8 @@ dd { color: #d0dbcf; }
   .hero-plate figcaption { right: 5.5%; bottom: .8rem; }
   .lead { max-width: 36ch; }
   .hero-actions { margin-top: 1.15rem; }
-  .lab-layout, .specs-layout, .policy-layout, .stages { grid-template-columns: minmax(0, 1fr); }
-  .lab-layout, .specs-layout, .policy-layout { gap: 1.6rem; }
+  .lab-layout, .lightroom-layout, .specs-layout, .policy-layout, .stages { grid-template-columns: minmax(0, 1fr); }
+  .lab-layout, .lightroom-layout, .specs-layout, .policy-layout { gap: 1.6rem; }
   .lab-copy h2 br { display: none; }
   .crop-controls { margin-top: 1.25rem; }
   .study-window { aspect-ratio: 1.4; }

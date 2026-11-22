@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b110e">
-  <meta name="description" content="MacroFocus combines a sequence of macro photographs into a single image with greater depth of field. Explore the focus stacking workflow for Apple silicon Macs.">
+  <meta name="description" content="Combine a sequence of macro photos on your Apple silicon Mac. Preview the Lightroom Classic plug-in for stacking originals or edited TIFFs and returning the result to your catalog.">
   <meta property="og:title" content="MacroFocus — Macro focus stacking for Mac">
-  <meta property="og:description" content="Align your focus bracket, combine sharp detail across frames and inspect the result on your Mac.">
+  <meta property="og:description" content="Combine the sharp details in a focus bracket on your Mac. Explore the Lightroom Classic plug-in preview and its two ways to send a stack.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
   <script src="focus-preview.js" defer></script>
@@ -19,7 +19,7 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="./" aria-label="MacroFocus home"><img src="assets/macrofocus.png" width="36" height="36" alt="">MacroFocus</a>
-      <nav aria-label="Main"><a href="#preview">Focus demo</a><a href="#workflow">Workflow</a><a href="#specs">Tech specs</a></nav>
+      <nav aria-label="Main"><a href="#preview">Focus demo</a><a href="#workflow">Workflow</a><a href="#lightroom">Lightroom Classic</a><a href="#specs">Tech specs</a></nav>
       <a class="nav-get" href="#get">Get MacroFocus</a>
     </div>
   </header>
@@ -68,19 +68,47 @@
       <h2 id="workflow-title">From bracket to <em>print.</em></h2>
       <ol class="stages">
         <li><div class="diagram frames" aria-hidden="true"><i></i><i></i><i></i></div><h3>Choose your frames</h3><p>Drop in a focus bracket and preview each exposure. Keep the frames that cover your subject.</p></li>
-        <li><div class="diagram planes" aria-hidden="true"><i></i><i></i><i></i></div><h3>Build the stack</h3><p>Depth Map blends the sharp regions of each frame. In 1.3.0, alignment automatically corrects slight rotation. If a large crop is needed, you can review the proposed framing before blending.</p></li>
+        <li><div class="diagram planes" aria-hidden="true"><i></i><i></i><i></i></div><h3>Build the stack</h3><p>Alignment corrects slight rotation between frames. If a large crop is needed, review the framing before Depth Map blends the sharp regions.</p></li>
         <li><div class="diagram split" aria-hidden="true"><i></i></div><h3>Check the fine detail</h3><p>Inspect the result at 100% against a source frame, then export a TIFF, DNG or JPEG.</p></li>
       </ol>
     </section>
+    <section id="lightroom" class="lightroom" aria-labelledby="lightroom-title">
+      <div class="wrap lightroom-layout">
+        <header>
+          <p class="eyebrow">Plug-in preview</p>
+          <h2 id="lightroom-title">Start in <em>Lightroom Classic.</em></h2>
+          <p>Open MacroFocus once after installing Lightroom Classic. It sets up the plug-in and external editor preset. The Mac App Store edition may ask for access to the Lightroom folder. Reopen Lightroom Classic to see the new menus.</p>
+          <details><summary>Missing a menu?</summary><p>In MacroFocus, choose <strong>File → Install Lightroom Classic Plug-in…</strong>, then reopen Lightroom Classic. If you previously disabled the plug-in, enable MacroFocus in Lightroom’s Plug-in Manager.</p></details>
+        </header>
+        <div class="lightroom-methods">
+          <div>
+            <h3>Send a stack and return it to your catalog</h3>
+            <p>Select your bracket, right-click and open <strong>Export</strong>. Under <strong>MacroFocus</strong>, choose a preset.</p>
+            <ul>
+              <li><strong>Stack Originals</strong> sends the original files. MacroFocus develops camera RAW.</li>
+              <li><strong>Stack with Lightroom Adjustments (16-bit TIFF)</strong> keeps your edits and crop in full-size ProPhoto RGB TIFFs.</li>
+            </ul>
+            <p>After stacking, choose <strong>Return to Lightroom…</strong> and save a TIFF, DNG or JPEG. Lightroom adds the finished image to the catalog you started from.</p>
+          </div>
+          <div>
+            <h3>Open a group with Edit In</h3>
+            <p>Choose <strong>Edit In → MacroFocus</strong> to open Lightroom’s editing copies together in one project. Use <strong>Export Selected Result…</strong> in MacroFocus to save the finished stack as a separate file.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="specs" id="specs" aria-labelledby="specs-title">
       <div class="wrap specs-layout">
-        <div><p class="eyebrow">Version 1.3.0 preview</p><h2 id="specs-title">Technical<br><em>specifications.</em></h2></div>
+        <div><p class="eyebrow">Version 1.3.1 preview</p><h2 id="specs-title">Technical<br><em>specifications.</em></h2></div>
         <dl>
           <div><dt>System</dt><dd>Apple silicon Mac · macOS 26 or later</dd></div>
           <div><dt>Direct input</dt><dd>TIFF, JPEG, PNG, DNG files readable by macOS, and ARW files from the tested Sony ILCE-7M5 capture mode.</dd></div>
           <div><dt>Other RAW files</dt><dd>Install the free <a href="https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html">Adobe DNG Converter</a> in Applications. If any RAW frame needs conversion, MacroFocus converts the whole sequence on your Mac. Adjust stacking settings in the same project and it reuses the converted files.</dd></div>
           <div><dt>Tested cameras</dt><dd>We tested RAW import, stacking and export with the Nikon D750 (NEF), Fujifilm X-T20 (RAF) and Canon EOS R5 Mark II (CR3) using Adobe DNG Converter.</dd></div>
+          <div><dt>Lightroom</dt><dd>Tested with Lightroom Classic 16.0 on Mac. A 38-frame Sony ARW stack returned to its catalog as a DNG, and a stack of adjusted TIFFs returned as a TIFF.</dd></div>
           <div><dt>Stacking</dt><dd>Depth Map by default. Weighted Average and Contrast Pyramid are experimental.</dd></div>
+          <div><dt>Large stacks</dt><dd>If a sequence exceeds the memory budget, MacroFocus shows the frame count, image dimensions, estimated memory and budget before stacking.</dd></div>
+          <div><dt>Cache</dt><dd>In Settings, check the cache location, space used and space you can free. Clear converted DNGs and other temporary files, or choose another drive for new projects.</dd></div>
           <div><dt>Processing</dt><dd>Your photos stay on your Mac. The CPU aligns the frames, and Metal GPU acceleration is available for stacking.</dd></div>
           <div><dt>Export</dt><dd>16-bit Adobe RGB TIFF, 32-bit floating-point DNG and sRGB JPEG</dd></div>
         </dl>
