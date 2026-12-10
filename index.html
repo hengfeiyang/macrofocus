@@ -1,131 +1,316 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b110e">
-  <meta name="description" content="Combine a sequence of macro photos on your Apple silicon Mac. Preview the Lightroom Classic plug-in for stacking originals or edited TIFFs and returning the result to your catalog.">
-  <meta property="og:title" content="MacroFocus — Macro focus stacking for Mac">
-  <meta property="og:description" content="Combine the sharp details in a focus bracket on your Mac. Explore the Lightroom Classic plug-in preview and its two ways to send a stack.">
+  <title>MacroFocus — Macro Focus Stacking for Mac</title>
+  <meta name="description" content="Combine a sequence of macro photos on your Apple silicon Mac. Scroll through the focus-stacking pipeline, compare 100% detail, and explore the Lightroom Classic plug-in.">
+  <meta property="og:title" content="MacroFocus — Macro Focus Stacking for Mac">
+  <meta property="og:description" content="Every facet in focus. Bring sharp details from across your focus bracket into a single photograph on Apple silicon.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
-  <script src="focus-preview.js" defer></script>
-  <title>MacroFocus — Macro focus stacking for Mac</title>
-  <link rel="icon" type="image/png" href="assets/macrofocus.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="./assets/macrofocus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="./" aria-label="MacroFocus home"><img src="assets/macrofocus.png" width="36" height="36" alt="">MacroFocus</a>
-      <nav aria-label="Main"><a href="#preview">Focus demo</a><a href="#workflow">Workflow</a><a href="#lightroom">Lightroom Classic</a><a href="#specs">Tech specs</a></nav>
-      <a class="nav-get" href="#get">Get MacroFocus</a>
+<body>
+  <!-- Top Floating Navigation Bar -->
+  <header class="top-bar">
+    <a href="#top" class="brand" id="brand-top" aria-label="MacroFocus home — return to first frame">
+      <img src="./assets/macrofocus.png" width="30" height="30" alt="" class="brand-icon">
+      <span class="brand-name">MacroFocus</span>
+    </a>
+
+    <nav class="chapter-nav" aria-label="Focus stacking chapters">
+      <button type="button" class="nav-link is-active" data-chapter="0">Single Frame</button>
+      <button type="button" class="nav-link" data-chapter="1">Bracket</button>
+      <button type="button" class="nav-link" data-chapter="2">Align</button>
+      <button type="button" class="nav-link" data-chapter="3">Depth Map</button>
+      <button type="button" class="nav-link" data-chapter="4">Inspect</button>
+      <button type="button" class="nav-link" data-chapter="5">Export</button>
+    </nav>
+
+    <div class="bar-actions">
+      <button type="button" class="pill-btn pill-play" id="autoplay-btn" aria-pressed="false">
+        <span class="play-icon" aria-hidden="true">▶</span>
+        <span class="play-label">Autoplay</span>
+      </button>
+      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog">Lightroom &amp; Specs</button>
+      <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">Get MacroFocus</button>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero-plate">
-        <img src="assets/jewel-beetle.webp" width="1536" height="1024" alt="A jewel beetle up close. Its copper eye is made of tiny facets, and its emerald wing case is dotted with gold." fetchpriority="high">
-        <figcaption><i>Buprestidae</i> · Jewel beetle illustration</figcaption>
-      </figure>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Focus stacking for Mac</p>
-          <h1 id="hero-title">Every facet<br><em>in focus.</em></h1>
-          <p class="lead">The curve of an eye. The texture of a wing. Bring sharp details from across your focus bracket into a single photograph.</p>
-          <div class="hero-actions"><a class="button lime" href="#preview">Try the focus demo</a><a class="trial-link" href="#get">30-day export trial</a></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="lab" id="preview" aria-labelledby="preview-title">
-      <div class="wrap lab-layout">
-        <div class="lab-copy">
-          <p class="eyebrow">Interactive focus study</p>
-          <h2 id="preview-title">Look a little <br><em>closer.</em></h2>
-          <p>One exposure catches a thin slice of the subject. <span id="study-instruction">Compare it with the stacked view to see how detail changes across the beetle.</span></p>
-          <fieldset class="crop-controls" hidden>
-            <legend>Inspect a detail</legend>
-            <label><input type="radio" name="crop" value="eye" checked><span>Compound eye</span></label>
-            <label><input type="radio" name="crop" value="wing"><span>Wing case</span></label>
-          </fieldset>
+  <!-- Fixed Full-Viewport HiDPI Canvas Stage -->
+  <main class="stage" id="stage" aria-label="MacroFocus interactive focus-stacking studio sequence">
+    <canvas id="frame-canvas" width="1600" height="900"></canvas>
+
+    <!-- Subtle loading pill while background frames cache -->
+    <div class="cache-pill" id="cache-pill" aria-live="polite">
+      <span class="cache-dot"></span>
+      <span id="cache-text">Loading HD sequence…</span>
+    </div>
+
+    <!-- Chapter Editorial Overlays (fade cleanly out during mid-transition physical animations) -->
+    <div class="overlay-layer">
+      <!-- Chapter 01: Single Frame -->
+      <section class="chapter-overlay pos-left" data-beat="0">
+        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Focus Stacking for Mac</p>
+        <h1 class="beat-title">Every facet<br><em>in focus.</em></h1>
+        <p class="beat-desc">The curve of an eye. The texture of a wing. One macro exposure catches only a thin slice of your subject — scroll to fuse sharp detail across your entire bracket.</p>
+        <div class="beat-actions">
+          <button type="button" class="cta-pill cta-acid" data-dialog="focus-dialog">Try Focus Demo →</button>
+          <button type="button" class="cta-link" data-dialog="get-dialog">30-day export trial</button>
         </div>
-        <figure class="study" data-crop="eye">
-          <div class="study-window">
-            <div class="crop sharp" role="img" aria-label="Magnified jewel beetle illustration"></div>
-            <div class="before" aria-hidden="true"><div class="crop soft"></div></div>
-            <div class="study-labels" aria-hidden="true"><span>Single frame</span><span>Stacked</span></div>
-            <div class="separator" aria-hidden="true"><span>‹ ›</span></div>
-            <input type="range" class="divider" min="0" max="100" value="42" aria-label="Single-frame portion of focus comparison" aria-describedby="study-caption" disabled>
+      </section>
+
+      <!-- Chapter 02: Focus Bracket -->
+      <section class="chapter-overlay pos-right" data-beat="1">
+        <p class="eyebrow">01 · Focus Bracket</p>
+        <h2 class="beat-title">Choose your<br><em>frames.</em></h2>
+        <p class="beat-desc">Drop in a focus bracket of RAW, DNG, TIFF, or PNG exposures and preview each slice. Keep the frames that span your subject from antenna to wing tip.</p>
+      </section>
+
+      <!-- Chapter 03: Sub-Pixel Alignment -->
+      <section class="chapter-overlay pos-left" data-beat="2">
+        <p class="eyebrow">02 · Alignment</p>
+        <h2 class="beat-title">Aligned to<br><em>the micron.</em></h2>
+        <p class="beat-desc">CPU-driven alignment corrects focus breathing and slight rotation between exposures. If a large crop is needed, review the framing before blending begins.</p>
+      </section>
+
+      <!-- Chapter 04: Depth Map & Metal GPU -->
+      <section class="chapter-overlay pos-right" data-beat="3">
+        <p class="eyebrow">03 · Depth Map &amp; Metal GPU</p>
+        <h2 class="beat-title">Blended on<br><em>Apple silicon.</em></h2>
+        <p class="beat-desc">Depth Map isolates the sharpest micro-contrast from every slice with Metal GPU acceleration. Your photos stay on your Mac, with memory-budget checks before large stacks run.</p>
+      </section>
+
+      <!-- Chapter 05: 100% Detail Inspection & Lightroom Classic -->
+      <section class="chapter-overlay pos-left" data-beat="4">
+        <p class="eyebrow">04 · Inspect &amp; Round-Trip</p>
+        <h2 class="beat-title">Check the<br><em>fine detail.</em></h2>
+        <p class="beat-desc">Inspect the fused stack at 100% against any source exposure. Send originals or 16-bit ProPhoto RGB TIFFs straight from Lightroom Classic and return the result to your catalog.</p>
+        <div class="beat-actions">
+          <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic Plug-in →</button>
+        </div>
+      </section>
+
+      <!-- Chapter 06: Dual-Side Finale -->
+      <section class="chapter-overlay pos-finale" data-beat="5">
+        <div class="finale-specs">
+          <div class="spec-item">
+            <h3>Apple Silicon &amp; Metal</h3>
+            <p>macOS 26 or later. Local CPU alignment with Metal GPU stacking acceleration.</p>
           </div>
-          <figcaption id="study-caption"><span>Jewel beetle · <span id="crop-name">Compound eye</span></span><span>Simulated depth of field</span></figcaption>
-        </figure>
-      </div>
-    </section>
+          <div class="spec-item">
+            <h3>Lightroom Classic 16.0</h3>
+            <p>Export Originals or edited 16-bit ProPhoto RGB TIFFs and return directly to your catalog.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Print-Ready Masters</h3>
+            <p>Export 16-bit Adobe RGB TIFF, 32-bit floating-point DNG, and sRGB JPEG.</p>
+          </div>
+        </div>
 
-    <section id="workflow" class="workflow wrap" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">From bracket to <em>print.</em></h2>
-      <ol class="stages">
-        <li><div class="diagram frames" aria-hidden="true"><i></i><i></i><i></i></div><h3>Choose your frames</h3><p>Drop in a focus bracket and preview each exposure. Keep the frames that cover your subject.</p></li>
-        <li><div class="diagram planes" aria-hidden="true"><i></i><i></i><i></i></div><h3>Build the stack</h3><p>Alignment corrects slight rotation between frames. If a large crop is needed, review the framing before Depth Map blends the sharp regions.</p></li>
-        <li><div class="diagram split" aria-hidden="true"><i></i></div><h3>Check the fine detail</h3><p>Inspect the result at 100% against a source frame, then export a TIFF, DNG or JPEG.</p></li>
-      </ol>
-    </section>
-    <section id="lightroom" class="lightroom" aria-labelledby="lightroom-title">
-      <div class="wrap lightroom-layout">
-        <header>
-          <p class="eyebrow">Plug-in preview</p>
-          <h2 id="lightroom-title">Start in <em>Lightroom Classic.</em></h2>
-          <p>Open MacroFocus once after installing Lightroom Classic. It sets up the plug-in and external editor preset. The Mac App Store edition may ask for access to the Lightroom folder. Reopen Lightroom Classic to see the new menus.</p>
-          <details><summary>Missing a menu?</summary><p>In MacroFocus, choose <strong>File → Install Lightroom Classic Plug-in…</strong>, then reopen Lightroom Classic. If you previously disabled the plug-in, enable MacroFocus in Lightroom’s Plug-in Manager.</p></details>
-        </header>
-        <div class="lightroom-methods">
-          <div>
+        <div class="finale-main">
+          <p class="eyebrow">MacroFocus 1.3.1 · For Mac</p>
+          <h2 class="beat-title">Try it on your<br><em>next stack.</em></h2>
+          <p class="beat-desc">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting — stacking and previews stay available.</p>
+          <div class="finale-btns">
+            <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+            <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="specs">Tech Specs</button>
+          </div>
+          <p class="finale-meta">
+            <a href="./privacy/" target="_blank" rel="noopener">Privacy</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">Product support</a>
+            <span aria-hidden="true">·</span>
+            <span>Buprestidae specimen study</span>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom-left Large Italic Serif Step Counter -->
+    <div class="step-counter" aria-hidden="true">
+      <span id="counter-num">01</span>
+      <span class="counter-sep">/</span>
+      <span class="counter-total">06</span>
+    </div>
+
+    <!-- Right-side Vertical Progress Rail (01 - 06) -->
+    <aside class="progress-rail" aria-label="Chapter progress">
+      <button type="button" class="rail-step is-active" data-chapter="0" aria-label="Chapter 01: Single Frame">
+        <span class="rail-num">01</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="1" aria-label="Chapter 02: Focus Bracket">
+        <span class="rail-num">02</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="2" aria-label="Chapter 03: Alignment">
+        <span class="rail-num">03</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="3" aria-label="Chapter 04: Depth Map">
+        <span class="rail-num">04</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="4" aria-label="Chapter 05: Inspect">
+        <span class="rail-num">05</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="5" aria-label="Chapter 06: Export">
+        <span class="rail-num">06</span><span class="rail-dot"></span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- Native Scroll Track (drives 476 frames forward & reverse) -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- MODAL 1: Interactive 100% Focus Comparison Study -->
+  <dialog id="focus-dialog" class="modal-dialog modal-wide" aria-labelledby="focus-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">INTERACTIVE FOCUS STUDY · 100% MAGNIFICATION</p>
+          <h2 id="focus-title" class="modal-title">Look a little <em>closer.</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
+      </div>
+
+      <p class="modal-lead">One exposure catches a thin slice of the subject. Drag the divider to compare a simulated single exposure against the focus-stacked view across the jewel beetle.</p>
+
+      <div class="crop-toggle" role="radiogroup" aria-label="Inspect a detail">
+        <button type="button" class="crop-btn is-active" data-crop-pick="eye" aria-pressed="true">Compound eye</button>
+        <button type="button" class="crop-btn" data-crop-pick="wing" aria-pressed="false">Wing case</button>
+      </div>
+
+      <figure class="study" id="focus-study" data-crop="eye">
+        <div class="study-window">
+          <div class="crop sharp" role="img" aria-label="Magnified jewel beetle stacked detail"></div>
+          <div class="before" aria-hidden="true"><div class="crop soft"></div></div>
+          <div class="study-labels" aria-hidden="true">
+            <span>Single frame</span>
+            <span>Stacked</span>
+          </div>
+          <div class="separator" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" class="divider" id="focus-divider" min="0" max="100" value="44" aria-label="Single-frame portion of focus comparison">
+        </div>
+        <figcaption class="study-caption">
+          <span><i>Buprestidae</i> · <span id="crop-name">Compound eye</span></span>
+          <span>Simulated depth of field</span>
+        </figcaption>
+      </figure>
+
+      <div class="modal-foot">
+        <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic Plug-in</button>
+        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Lightroom Classic Plug-in & Version 1.3.1 Technical Specifications -->
+  <dialog id="specs-dialog" class="modal-dialog modal-wide" aria-labelledby="specs-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">VERSION 1.3.1 PREVIEW · APPLE SILICON MAC</p>
+          <h2 id="specs-title" class="modal-title">Lightroom Classic &amp; <em>Tech Specs.</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Documentation tabs">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="lightroom">Lightroom Classic Plug-in</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="specs">Technical Specifications</button>
+      </div>
+
+      <!-- Tab Panel 1: Lightroom Classic -->
+      <div class="tab-panel" id="panel-lightroom" role="tabpanel">
+        <p class="modal-lead">Open MacroFocus once after installing Lightroom Classic. It sets up the plug-in and external editor preset automatically. The Mac App Store edition may ask for access to the Lightroom folder. Reopen Lightroom Classic to see the new menus.</p>
+
+        <details class="troubleshoot">
+          <summary>Missing a menu?</summary>
+          <p>In MacroFocus, choose <strong>File → Install Lightroom Classic Plug-in…</strong>, then reopen Lightroom Classic. If you previously disabled the plug-in, enable MacroFocus in Lightroom’s Plug-in Manager.</p>
+        </details>
+
+        <div class="lr-grid">
+          <div class="lr-card">
             <h3>Send a stack and return it to your catalog</h3>
-            <p>Select your bracket, right-click and open <strong>Export</strong>. Under <strong>MacroFocus</strong>, choose a preset.</p>
+            <p>Select your bracket, right-click and open <strong>Export</strong>. Under <strong>MacroFocus</strong>, choose a preset:</p>
             <ul>
-              <li><strong>Stack Originals</strong> sends the original files. MacroFocus develops camera RAW.</li>
+              <li><strong>Stack Originals</strong> sends the original files. MacroFocus develops camera RAW directly.</li>
               <li><strong>Stack with Lightroom Adjustments (16-bit TIFF)</strong> keeps your edits and crop in full-size ProPhoto RGB TIFFs.</li>
             </ul>
-            <p>After stacking, choose <strong>Return to Lightroom…</strong> and save a TIFF, DNG or JPEG. Lightroom adds the finished image to the catalog you started from.</p>
+            <p>After stacking, choose <strong>Return to Lightroom…</strong> and save a TIFF, DNG or JPEG. Lightroom adds the finished image right back to the catalog you started from.</p>
           </div>
-          <div>
+          <div class="lr-card">
             <h3>Open a group with Edit In</h3>
-            <p>Choose <strong>Edit In → MacroFocus</strong> to open Lightroom’s editing copies together in one project. Use <strong>Export Selected Result…</strong> in MacroFocus to save the finished stack as a separate file.</p>
+            <p>Choose <strong>Edit In → MacroFocus</strong> to open Lightroom’s editing copies together in one project.</p>
+            <p>Use <strong>Export Selected Result…</strong> in MacroFocus to save the finished stack as a separate master file.</p>
           </div>
         </div>
       </div>
-    </section>
-    <section class="specs" id="specs" aria-labelledby="specs-title">
-      <div class="wrap specs-layout">
-        <div><p class="eyebrow">Version 1.3.1 preview</p><h2 id="specs-title">Technical<br><em>specifications.</em></h2></div>
-        <dl>
+
+      <!-- Tab Panel 2: Tech Specs -->
+      <div class="tab-panel" id="panel-specs" role="tabpanel" hidden>
+        <dl class="specs-list">
           <div><dt>System</dt><dd>Apple silicon Mac · macOS 26 or later</dd></div>
           <div><dt>Direct input</dt><dd>TIFF, JPEG, PNG, DNG files readable by macOS, and ARW files from the tested Sony ILCE-7M5 capture mode.</dd></div>
-          <div><dt>Other RAW files</dt><dd>Install the free <a href="https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html">Adobe DNG Converter</a> in Applications. If any RAW frame needs conversion, MacroFocus converts the whole sequence on your Mac. Adjust stacking settings in the same project and it reuses the converted files.</dd></div>
-          <div><dt>Tested cameras</dt><dd>We tested RAW import, stacking and export with the Nikon D750 (NEF), Fujifilm X-T20 (RAF) and Canon EOS R5 Mark II (CR3) using Adobe DNG Converter.</dd></div>
+          <div><dt>Other RAW</dt><dd>Install the free <a href="https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html" target="_blank" rel="noopener">Adobe DNG Converter</a> in Applications. If any RAW frame needs conversion, MacroFocus converts the whole sequence on your Mac and reuses converted files when you adjust stacking settings.</dd></div>
+          <div><dt>Tested cameras</dt><dd>Tested RAW import, stacking and export with Nikon D750 (NEF), Fujifilm X-T20 (RAF) and Canon EOS R5 Mark II (CR3) using Adobe DNG Converter.</dd></div>
           <div><dt>Lightroom</dt><dd>Tested with Lightroom Classic 16.0 on Mac. A 38-frame Sony ARW stack returned to its catalog as a DNG, and a stack of adjusted TIFFs returned as a TIFF.</dd></div>
           <div><dt>Stacking</dt><dd>Depth Map by default. Weighted Average and Contrast Pyramid are experimental.</dd></div>
-          <div><dt>Large stacks</dt><dd>If a sequence exceeds the memory budget, MacroFocus shows the frame count, image dimensions, estimated memory and budget before stacking.</dd></div>
-          <div><dt>Cache</dt><dd>In Settings, check the cache location, space used and space you can free. Clear converted DNGs and other temporary files, or choose another drive for new projects.</dd></div>
+          <div><dt>Large stacks</dt><dd>If a sequence exceeds the memory budget, MacroFocus shows frame count, image dimensions, estimated memory, and budget before stacking.</dd></div>
+          <div><dt>Cache</dt><dd>Check cache location, space used, and reclaimable space in Settings. Clear converted DNGs and temporary files, or choose another drive for new projects.</dd></div>
           <div><dt>Processing</dt><dd>Your photos stay on your Mac. The CPU aligns the frames, and Metal GPU acceleration is available for stacking.</dd></div>
-          <div><dt>Export</dt><dd>16-bit Adobe RGB TIFF, 32-bit floating-point DNG and sRGB JPEG</dd></div>
+          <div><dt>Export</dt><dd>16-bit Adobe RGB TIFF, 32-bit floating-point DNG, and sRGB JPEG.</dd></div>
         </dl>
       </div>
-    </section>
-    <section class="get" id="get" aria-labelledby="get-title">
-      <div class="wrap get-layout">
-        <div><p class="eyebrow">MacroFocus for Mac</p><h2 id="get-title">Try it on <em>your next stack.</em></h2>
-        <p>Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting. Stacking and previews stay available.</p></div>
-        <div class="store"><a class="button dark" href="https://apps.apple.com/app/id6836346236">View on the Mac App Store</a>
-        <p>Downloads open when Apple publishes the listing.</p></div>
+
+      <div class="modal-foot">
+        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
       </div>
-    </section>
-  </main>
-  <footer><div class="wrap footer-inner">
-    <a class="brand" href="./"><img src="assets/macrofocus.png" width="28" height="28" alt="">MacroFocus</a>
-    <div class="footer-links"><a href="privacy/">Privacy</a><a href="https://github.com/hengfeiyang/macrofocus/issues">Product support</a></div>
-  </div></footer>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Get MacroFocus / 30-Day Export Trial -->
+  <dialog id="get-dialog" class="modal-dialog" aria-labelledby="get-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">MACROFOCUS FOR MAC · VERSION 1.3.1 PREVIEW</p>
+          <h2 id="get-title" class="modal-title">Try it on your <em>next stack.</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
+      </div>
+
+      <p class="modal-lead">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting. Stacking and 100% previews stay available.</p>
+
+      <div class="trial-highlights">
+        <div class="trial-row">
+          <span class="trial-label">Platform</span>
+          <span class="trial-val">Apple silicon Mac · macOS 26 or later</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">Privacy</span>
+          <span class="trial-val">100% on-device processing — your photos never leave your Mac</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">Availability</span>
+          <span class="trial-val">Downloads open when Apple publishes the Mac App Store listing</span>
+        </div>
+      </div>
+
+      <div class="modal-foot modal-foot-split">
+        <div class="foot-links">
+          <a href="./privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+          <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">Product Support</a>
+        </div>
+        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js?v=2" defer></script>
 </body>
 </html>

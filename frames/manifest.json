@@ -1,0 +1,15 @@
+{
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "totalFrames": 476,
+  "keyframeIndices": [
+    0,
+    95,
+    190,
+    285,
+    380,
+    475
+  ],
+  "totalMB": 67.21
+}
