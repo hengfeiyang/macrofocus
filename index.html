@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -31,10 +31,12 @@
       <button type="button" class="nav-link" data-chapter="3">Depth Map</button>
       <button type="button" class="nav-link" data-chapter="4">Inspect</button>
       <button type="button" class="nav-link" data-chapter="5">Export</button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-blog" href="./blog/">Blog <span class="ext-arrow" aria-hidden="true">↗</span></a>
     </nav>
 
     <div class="bar-actions">
-      <a class="blog-link" href="./blog/">Blog</a>
+      <a class="mobile-blog-btn" href="./blog/">Blog</a>
       <button type="button" class="pill-btn pill-play" id="autoplay-btn" aria-pressed="false">
         <span class="play-icon" aria-hidden="true">▶</span>
         <span class="play-label">Autoplay</span>
@@ -133,6 +135,14 @@
         </div>
       </section>
     </div>
+
+    <!-- Bottom-right Darkroom Blog Dock (visible on Chapter 01, fades out on scroll) -->
+    <a class="bottom-blog-dock" id="blog-dock" href="./blog/" aria-label="Read the MacroFocus Blog: Which stack keeps the finest hairs?">
+      <span class="dock-tag"><span class="dock-dot" aria-hidden="true"></span>Blog</span>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <span class="dock-text">Which stack keeps the finest hairs? <span>· 3 guides</span></span>
+      <span class="dock-action">Read →</span>
+    </a>
 
     <!-- Bottom-left Large Italic Serif Step Counter -->
     <div class="step-counter" aria-hidden="true">
@@ -326,6 +336,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </body>
 </html>

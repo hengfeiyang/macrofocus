@@ -136,21 +136,72 @@ body {
   font-weight: 500;
 }
 
+.nav-sep {
+  width: 1px;
+  height: 14px;
+  background-color: rgba(242, 243, 235, 0.22);
+  flex-shrink: 0;
+}
+
+.nav-blog {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-bone);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-blog:hover {
+  color: var(--acid);
+}
+
+.nav-blog .ext-arrow {
+  font-size: 0.72rem;
+  color: var(--acid);
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+}
+
+.nav-blog:hover .ext-arrow {
+  transform: translate(1px, -1px);
+}
+
 .bar-actions {
   display: flex;
   align-items: center;
   gap: 0.55rem;
 }
 
-.blog-link {
-  padding: 0.65rem 0.55rem;
+.mobile-blog-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0.45rem 0.78rem;
+  border-radius: 999px;
   color: var(--ink-bone);
-  font-size: 0.875rem;
-  font-weight: 500;
+  background-color: rgba(17, 26, 21, 0.72);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.blog-link:hover {
+.mobile-blog-btn:hover {
+  background-color: rgba(25, 38, 30, 0.9);
+  border-color: var(--border-acid);
   color: var(--acid);
 }
 
@@ -979,22 +1030,113 @@ body {
   text-decoration: underline;
 }
 
+/* Bottom-right Darkroom Blog Dock (balances 01 / 06, fades with Chapter 01) */
+.bottom-blog-dock {
+  position: fixed;
+  bottom: clamp(1.35rem, 2.8dvh, 2.2rem);
+  right: clamp(4.2rem, 5.4vw, 5.2rem);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.54rem 0.7rem 0.54rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(11, 17, 14, 0.76);
+  border: 1px solid rgba(242, 243, 235, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  text-decoration: none;
+  color: var(--ink-bone);
+  will-change: opacity, transform;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bottom-blog-dock:hover {
+  border-color: var(--border-acid);
+  background-color: rgba(15, 24, 19, 0.9);
+}
+
+.bottom-blog-dock.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acid);
+  white-space: nowrap;
+}
+
+.dock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--acid);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 14px;
+  background-color: rgba(242, 243, 235, 0.18);
+  flex-shrink: 0;
+}
+
+.dock-text {
+  font-size: 0.83rem;
+  color: var(--ink-bone);
+  white-space: nowrap;
+}
+
+.dock-text span {
+  color: var(--ink-muted);
+  margin-left: 0.3rem;
+}
+
+.dock-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(218, 255, 121, 0.14);
+  color: var(--acid);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.bottom-blog-dock:hover .dock-action {
+  background-color: rgba(218, 255, 121, 0.24);
+}
+
 /* Mobile Responsive */
 @media (min-width: 921px) and (max-width: 1210px) {
-  .top-bar { padding-inline: 1.5rem; gap: 1rem; }
-  .chapter-nav { gap: 0.85rem; margin-left: 0; }
+  .top-bar { padding-inline: 1.5rem; gap: 0.9rem; }
+  .chapter-nav { gap: 0.78rem; margin-left: 0.4rem; }
   .top-bar .pill-btn { padding-inline: 0.75rem; }
 }
 
 @media (min-width: 921px) and (max-width: 1040px) {
   .top-bar { padding-inline: 1rem; }
-  .chapter-nav { gap: 0.7rem; }
-  .nav-link { font-size: 0.8rem; }
+  .chapter-nav { gap: 0.62rem; }
+  .nav-link,
+  .nav-blog { font-size: 0.79rem; }
 }
 
 @media (max-width: 920px) {
   .chapter-nav {
     display: none;
+  }
+
+  .mobile-blog-btn {
+    display: inline-flex;
   }
 }
 
@@ -1016,9 +1158,23 @@ body {
     gap: 0.42rem;
   }
 
-  .blog-link {
-    padding-inline: 0.3rem;
-    font-size: 0.81rem;
+  .bottom-blog-dock {
+    left: 1rem;
+    right: 1rem;
+    bottom: 4.3rem;
+    justify-content: space-between;
+    padding: 0.52rem 0.68rem 0.52rem 0.9rem;
+    gap: 0.55rem;
+  }
+
+  .dock-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.78rem;
+  }
+
+  .dock-text span {
+    display: none;
   }
 
   .pill-btn {

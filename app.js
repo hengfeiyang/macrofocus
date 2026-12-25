@@ -15,6 +15,7 @@
   const playLabel = autoplayBtn.querySelector('.play-label');
   const cachePill = document.getElementById('cache-pill');
   const cacheText = document.getElementById('cache-text');
+  const blogDock = document.getElementById('blog-dock');
 
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const railSteps = Array.from(document.querySelectorAll('.rail-step'));
@@ -148,6 +149,18 @@
       } else {
         el.classList.remove('is-visible');
         el.style.opacity = '0';
+      }
+
+      if (i === 0 && blogDock) {
+        if (op > 0.01) {
+          blogDock.classList.remove('is-hidden');
+          blogDock.style.opacity = op.toFixed(3);
+          const dockShift = (1 - op) * 10;
+          blogDock.style.transform = `translate3d(0, ${dockShift.toFixed(1)}px, 0)`;
+        } else {
+          blogDock.classList.add('is-hidden');
+          blogDock.style.opacity = '0';
+        }
       }
     }
   }
