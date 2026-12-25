@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -39,7 +39,7 @@
         <span class="play-label">Autoplay</span>
       </button>
       <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog">Lightroom &amp; Specs</button>
-      <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">Get MacroFocus</button>
+      <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">Download</button>
     </div>
   </header>
 
@@ -115,11 +115,11 @@
         </div>
 
         <div class="finale-main">
-          <p class="eyebrow">MacroFocus 1.3.1 · For Mac</p>
+          <p class="eyebrow">MacroFocus 1.1.2 · For Mac</p>
           <h2 class="beat-title">Try it on your<br><em>next stack.</em></h2>
           <p class="beat-desc">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting — stacking and previews stay available.</p>
           <div class="finale-btns">
-            <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+            <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">Download for Mac →</button>
             <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="specs">Tech Specs</button>
           </div>
           <p class="finale-meta">
@@ -201,17 +201,17 @@
 
       <div class="modal-foot">
         <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic Plug-in</button>
-        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+        <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">Download for Mac →</button>
       </div>
     </div>
   </dialog>
 
-  <!-- MODAL 2: Lightroom Classic Plug-in & Version 1.3.1 Technical Specifications -->
+  <!-- MODAL 2: Lightroom Classic Plug-in & Technical Specifications -->
   <dialog id="specs-dialog" class="modal-dialog modal-wide" aria-labelledby="specs-title">
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker">VERSION 1.3.1 PREVIEW · APPLE SILICON MAC</p>
+          <p class="modal-kicker">VERSION 1.1.2 · APPLE SILICON MAC</p>
           <h2 id="specs-title" class="modal-title">Lightroom Classic &amp; <em>Tech Specs.</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
@@ -252,7 +252,7 @@
       <!-- Tab Panel 2: Tech Specs -->
       <div class="tab-panel" id="panel-specs" role="tabpanel" hidden>
         <dl class="specs-list">
-          <div><dt>System</dt><dd>Apple silicon Mac · macOS 26 or later</dd></div>
+          <div><dt>System</dt><dd>Mac with an Apple M-series chip running macOS 26 or later. Intel Macs and Windows PCs are currently unsupported.</dd></div>
           <div><dt>Direct input</dt><dd>TIFF, JPEG, PNG, DNG files readable by macOS, and ARW files from the tested Sony ILCE-7M5 capture mode.</dd></div>
           <div><dt>Other RAW</dt><dd>Install the free <a href="https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html" target="_blank" rel="noopener">Adobe DNG Converter</a> in Applications. If any RAW frame needs conversion, MacroFocus converts the whole sequence on your Mac and reuses converted files when you adjust stacking settings.</dd></div>
           <div><dt>Tested cameras</dt><dd>Tested RAW import, stacking and export with Nikon D750 (NEF), Fujifilm X-T20 (RAF) and Canon EOS R5 Mark II (CR3) using Adobe DNG Converter.</dd></div>
@@ -266,7 +266,7 @@
       </div>
 
       <div class="modal-foot">
-        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+        <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">Download for Mac →</button>
       </div>
     </div>
   </dialog>
@@ -276,35 +276,47 @@
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker">MACROFOCUS FOR MAC · VERSION 1.3.1 PREVIEW</p>
-          <h2 id="get-title" class="modal-title">Try it on your <em>next stack.</em></h2>
+          <p class="modal-kicker">MAC APP STORE · VERSION 1.1.2</p>
+          <h2 id="get-title" class="modal-title">Download <em>MacroFocus</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
       </div>
 
-      <p class="modal-lead">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting. Stacking and 100% previews stay available.</p>
+      <nav class="store-links" aria-label="Mac App Store downloads">
+        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/macrofocus/id6836346236" target="_blank" rel="noopener">Open in Mac App Store ↗</a>
+        <div class="store-regions">
+          <a class="cta-link" lang="zh-CN" href="https://apps.apple.com/cn/app/macrofocus/id6836346236" target="_blank" rel="noopener">中国大陆 ↗</a>
+          <a class="cta-link" href="https://apps.apple.com/us/app/macrofocus/id6836346236" target="_blank" rel="noopener">United States ↗</a>
+        </div>
+      </nav>
 
       <div class="trial-highlights">
         <div class="trial-row">
           <span class="trial-label">Platform</span>
-          <span class="trial-val">Apple silicon Mac · macOS 26 or later</span>
+          <span class="trial-val">Apple M-series Mac · macOS 26 or later</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">Price</span>
+          <span class="trial-val">Free to download. Stacking and previews stay free.</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">Export trial</span>
+          <span class="trial-val">Export free for 30 days from first launch. After that, choose an annual subscription or a lifetime purchase to keep exporting.</span>
         </div>
         <div class="trial-row">
           <span class="trial-label">Privacy</span>
-          <span class="trial-val">100% on-device processing — your photos never leave your Mac</span>
-        </div>
-        <div class="trial-row">
-          <span class="trial-label">Availability</span>
-          <span class="trial-val">Downloads open when Apple publishes the Mac App Store listing</span>
+          <span class="trial-val">All processing happens on your Mac.</span>
         </div>
       </div>
 
-      <div class="modal-foot modal-foot-split">
-        <div class="foot-links">
-          <a href="./privacy/" target="_blank" rel="noopener">Privacy Policy</a>
-          <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">Product Support</a>
-        </div>
-        <a class="cta-pill cta-acid" href="https://apps.apple.com/app/id6836346236" target="_blank" rel="noopener">View on Mac App Store →</a>
+      <details class="troubleshoot">
+        <summary>Why only M-series Macs for now?</summary>
+        <p>I build and use MacroFocus on an M-series Mac, so I can test and tune GPU rendering with my own macro photos. Supporting Windows would mean testing a range of graphics cards, and I don’t have a Windows PC to test on. — Hengfei</p>
+      </details>
+
+      <div class="foot-links">
+        <a href="./privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">Product Support</a>
       </div>
     </div>
   </dialog>

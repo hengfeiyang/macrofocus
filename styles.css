@@ -898,7 +898,23 @@ body {
   color: var(--acid);
 }
 
-/* Trial Highlights in Get Dialog */
+/* Mac App Store downloads */
+.store-links,
+.store-regions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.store-links {
+  margin-top: 1.25rem;
+}
+
+.store-regions .cta-link {
+  padding-block: 0.65rem;
+}
+
 .trial-highlights {
   margin-top: 1.25rem;
   border-top: 1px solid var(--border-subtle);
@@ -933,13 +949,11 @@ body {
   gap: 0.65rem;
 }
 
-.modal-foot-split {
-  justify-content: space-between;
-}
-
 .foot-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+  margin-top: 1.4rem;
   font-size: 0.82rem;
 }
 
@@ -954,8 +968,13 @@ body {
 }
 
 /* Mobile Responsive */
+@media (max-width: 920px) {
+  .chapter-nav {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
-  .chapter-nav,
   .finale-specs {
     display: none;
   }
@@ -1040,5 +1059,11 @@ body {
   .trial-row {
     grid-template-columns: 1fr;
     gap: 0.3rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-icon {
+    display: none;
   }
 }
