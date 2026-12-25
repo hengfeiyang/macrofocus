@@ -7,8 +7,8 @@ const copyStatus = document.querySelector('.copy-status');
 
 const questions = {
   hairs: detail.textContent,
-  eye: 'Show me matching full-resolution crops of the compound eye. Where do the boundaries between adjacent facets soften or double?',
-  wing: 'Show me matching full-resolution crops of the wing case. Which pits keep their texture without a second rim around the highlights?',
+  eye: 'Save matching 100% crops of the compound eye so I can compare them. Where do the lines between facets stay crisp, and where do they soften or double?',
+  wing: 'Save matching 100% crops of the metallic wing case so I can compare them. Which version keeps the pitted texture sharp without adding a second rim around the highlights?',
 };
 
 for (const button of choices.children) {
@@ -27,7 +27,7 @@ copyButton.addEventListener('click', async () => {
   const text = promptText.innerText;
   try {
     await navigator.clipboard.writeText(text);
-    if (promptText.innerText === text) copyStatus.textContent = 'Prompt copied.';
+    if (promptText.innerText === text) copyStatus.textContent = 'Instruction copied.';
   } catch {
     window.getSelection().selectAllChildren(promptText);
     copyStatus.textContent = 'Text selected. Use Copy to put it on your clipboard.';

@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b110e">
   <title>Which Lightroom Classic preset keeps your edits? — MacroFocus Blog</title>
-  <meta name="description" content="Stack original photos or full-size adjusted TIFFs from Lightroom Classic, keep your crop and color, and return the finished file to the same catalog.">
+  <meta name="description" content="Choose whether to stack original RAW files or your edited Lightroom Classic photos, pick the right file format on the way back, and import the finished stack into the same catalog.">
   <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/blog/lightroom-classic/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Which Lightroom Classic preset keeps your edits? — MacroFocus Blog">
-  <meta property="og:description" content="Stack original photos or full-size adjusted TIFFs from Lightroom Classic, keep your crop and color, and return the finished file to the same catalog.">
+  <meta property="og:description" content="Choose whether to stack original RAW files or your edited Lightroom Classic photos, pick the right file format on the way back, and import the finished stack into the same catalog.">
   <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/blog/lightroom-classic/">
   <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/frames/frame_0095.webp">
   <link rel="icon" type="image/png" href="../../assets/macrofocus.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=4">
+  <link rel="stylesheet" href="../../styles.css?v=6">
   <link rel="stylesheet" href="../blog.css">
 </head>
 <body>
@@ -41,7 +41,7 @@
         <div>
           <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Lightroom Classic</p>
           <h1>Which preset <em>keeps your edits?</em></h1>
-          <p class="lede">You’ve cooled the white balance, pulled back the highlights on a beetle’s shell and cropped out a twig. Choose the adjusted TIFF preset to carry that work into the stack.</p>
+          <p class="lede">You’ve cooled the white balance, tamed the glare on a beetle’s shell, and cropped out a distracting twig. Here is how to carry those edits into your stack—or skip them when you’d rather color-grade at the end.</p>
         </div>
         <img src="../../frames/frame_0095.webp" width="1600" height="900" alt="A series of focus exposures above a jewel beetle">
       </header>
@@ -51,40 +51,68 @@
           <nav class="contents" aria-label="In this guide">
             <h2>In this guide</h2>
             <a href="#send">Send the bracket</a>
-            <a href="#preset">Choose a preset</a>
-            <a href="#return">Return to the catalog</a>
+            <a href="#preset">Pick the right preset</a>
+            <a href="#return">Return to your catalog</a>
             <a href="#edit-in">If you used Edit In</a>
           </nav>
           <div class="prose">
             <h2 id="send">Send the bracket from Lightroom Classic</h2>
-            <p>Open MacroFocus once after installing Lightroom Classic. Allow access to the Lightroom folder if asked, then restart Lightroom Classic so it picks up the plug-in.</p>
-            <p>Select all the frames for one stack. For a consistent look, check your white balance and crop across the sequence. It’s easy to spend time perfecting the first shot and leave the rest untouched.</p>
-            <p>Right-click the selection and open <strong>Export</strong>. Look for the <strong>MacroFocus</strong> group. Both of its presets can bring the finished photo back into this catalog.</p>
+            <p>Launch MacroFocus once after Lightroom Classic is installed. If macOS asks for access to your Lightroom folder, allow it, then restart Lightroom Classic so the new Export presets appear.</p>
+            <p>Select every shot in your focus bracket. Before exporting, sync your white balance, exposure, and crop across the whole group—it’s very easy to perfect frame one and accidentally leave the rest untouched.</p>
+            <p>Right-click your selection, choose <strong>Export</strong>, and look under <strong>MacroFocus</strong>. Both presets below send your stack straight into MacroFocus and let you drop the finished master back into the same catalog.</p>
             <details>
-              <summary>Can’t find the MacroFocus presets?</summary>
-              <p>In MacroFocus, choose <strong>File → Install Lightroom Classic Plug-in…</strong>, then restart Lightroom Classic. If the plug-in was previously disabled, enable MacroFocus in Lightroom Classic’s Plug-in Manager.</p>
+              <summary>Don’t see the MacroFocus presets?</summary>
+              <p>Open MacroFocus, choose <strong>File → Install Lightroom Classic Plug-in…</strong>, and restart Lightroom Classic. If you turned it off earlier, re-enable MacroFocus in Lightroom Classic’s Plug-in Manager.</p>
             </details>
 
-            <h2 id="preset">Decide who develops the photos</h2>
+            <h2 id="preset">Pick the right preset in two seconds</h2>
+            <dl class="observations">
+              <div>
+                <dt>Already edited?</dt>
+                <dd>Choose <strong>Stack with Lightroom Adjustments (16-bit TIFF)</strong>. Best when you’ve already dialed in white balance, lens corrections, highlight recovery, or a crop in Lightroom.</dd>
+              </div>
+              <div>
+                <dt>Edit later?</dt>
+                <dd>Choose <strong>Stack Originals</strong>. Best when you want to stack straight from your camera files first, then do all your color and tone work once on the finished image.</dd>
+              </div>
+            </dl>
+
             <h3>Stack with Lightroom Adjustments (16-bit TIFF)</h3>
-            <p>Use this for the beetle shot. Lightroom renders each frame with your edits and crop applied, then sends full-size 16-bit ProPhoto RGB TIFFs to MacroFocus. You can see your highlight adjustments in the pixels. To change those settings later, edit the originals in Lightroom and send the bracket again.</p>
+            <p>Use this for the beetle example above. Lightroom applies your Develop sliders and crop to each frame first, then hands full-size 16-bit TIFFs to MacroFocus. Your highlight recovery and color balance are already baked in before stacking starts. If you later decide to change an early Develop slider, adjust the originals in Lightroom and send the bracket again.</p>
+
             <h3>Stack Originals</h3>
-            <p>Choose this if you want to stack first and do the color work on the finished photo. MacroFocus receives copies of the original files and develops the RAW images. Lightroom’s Develop adjustments and crop won’t appear in the stack.</p>
+            <p>Choose this when you’d rather stack untouched files and grade the final photograph once. MacroFocus opens copies of your original photos and develops the RAW frames itself, so Lightroom’s Develop adjustments and crop won’t carry over.</p>
 
-            <h2 id="return">Bring one finished file back</h2>
+            <h2 id="return">Bring the finished photo back</h2>
             <ol>
-              <li>In MacroFocus, choose <strong>Generate Result</strong>. Check the edges that matter to you, especially if alignment trimmed the frame.</li>
-              <li>Select the version you want in <strong>Results</strong>. Choose <strong>Return to Lightroom…</strong> and save it under a new filename in a folder you’ll keep.</li>
-              <li>Look for the new photo in the catalog that sent the bracket. If you switched catalogs during the stack, reopen the original one to complete the import.</li>
+              <li>In MacroFocus, click <strong>Generate Result</strong> and check the edges of your subject—especially if alignment trimmed a slight border from focus breathing.</li>
+              <li>Select your favorite version in <strong>Results</strong>, choose <strong>Return to Lightroom…</strong>, and save it with a clear filename in a folder you keep.</li>
+              <li>Switch back to Lightroom Classic and your finished stack appears in the same catalog you started from. (If you opened a different catalog in the meantime, reopen the original one to finish the import.)</li>
             </ol>
-            <p>The input preset and the final file format are separate choices. For example, the adjusted preset sends ProPhoto RGB TIFFs into MacroFocus. Choosing TIFF on the way back gives you a 16-bit Adobe RGB composite. A DNG export contains a 32-bit floating-point linear image of the finished stack. It can’t recover the individual camera RAW files or undo the Lightroom edits.</p>
 
-            <h2 id="edit-in">Already used Edit In?</h2>
-            <p><strong>Edit In → MacroFocus</strong> opens Lightroom’s editing copies in a regular project. If you’ve finished a stack there, save it with <strong>File → Export Selected Result…</strong> and import that file into your catalog. Next time, start with one of the two Export presets to get the <strong>Return to Lightroom…</strong> command.</p>
+            <h3>Which file format should you choose on the way back?</h3>
+            <p>The format you save when returning to Lightroom is completely up to how you plan to edit next:</p>
+            <dl class="observations">
+              <div>
+                <dt>TIFF</dt>
+                <dd><strong>Best all-round master.</strong> A 16-bit Adobe RGB file that holds plenty of tonal room for further retouching in Lightroom or Photoshop and opens everywhere.</dd>
+              </div>
+              <div>
+                <dt>DNG</dt>
+                <dd><strong>Maximum tone headroom.</strong> Saves a high-dynamic-range linear file of the finished stack—handy for heavy shadow or highlight pulls. Keep in mind it’s a new stacked master, so it can’t un-bake Lightroom edits you already applied before stacking.</dd>
+              </div>
+              <div>
+                <dt>JPEG</dt>
+                <dd><strong>Ready to share.</strong> Smaller sRGB file when you’re happy with the look and just want to post or send the photo.</dd>
+              </div>
+            </dl>
+
+            <h2 id="edit-in">Used “Edit In → MacroFocus” by mistake?</h2>
+            <p><strong>Edit In → MacroFocus</strong> still stacks your photos cleanly, it just opens them as a regular MacroFocus project without the automatic catalog return button. Save your finished stack with <strong>File → Export Selected Result…</strong> and import it into Lightroom manually. Next time, use one of the two <strong>Export → MacroFocus</strong> presets for one-click catalog return.</p>
 
             <nav class="read-next" aria-label="More from the blog">
               <a href="../">← All posts</a>
-              <a href="../ai-focus-stacking/">Compare three stacks with AI →</a>
+              <a href="../ai-focus-stacking/">Comparing fine hairs at three radius settings →</a>
             </nav>
           </div>
         </div>
