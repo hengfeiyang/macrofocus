@@ -14,15 +14,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
   <header class="top-bar">
-    <a href="#top" class="brand" id="brand-top" aria-label="MacroFocus home — return to first frame">
-      <img src="./assets/macrofocus.png" width="30" height="30" alt="" class="brand-icon">
-      <span class="brand-name">MacroFocus</span>
-    </a>
+    <div class="brand-group">
+      <a href="#top" class="brand" id="brand-top" aria-label="MacroFocus home — return to first frame">
+        <img src="./assets/macrofocus.png" width="30" height="30" alt="" class="brand-icon">
+        <span class="brand-name">MacroFocus</span>
+      </a>
+      <span class="mobile-brand-sep" aria-hidden="true"></span>
+      <a class="mobile-brand-blog" href="./blog/">Blog <span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </div>
 
     <nav class="chapter-nav" aria-label="Focus stacking chapters">
       <button type="button" class="nav-link is-active" data-chapter="0">Single Frame</button>
@@ -36,7 +40,6 @@
     </nav>
 
     <div class="bar-actions">
-      <a class="mobile-blog-btn" href="./blog/">Blog</a>
       <button type="button" class="pill-btn pill-play" id="autoplay-btn" aria-pressed="false">
         <span class="play-icon" aria-hidden="true">▶</span>
         <span class="play-label">Autoplay</span>
