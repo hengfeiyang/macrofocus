@@ -142,6 +142,18 @@ body {
   gap: 0.55rem;
 }
 
+.blog-link {
+  padding: 0.65rem 0.55rem;
+  color: var(--ink-bone);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.blog-link:hover {
+  color: var(--acid);
+}
+
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -968,6 +980,18 @@ body {
 }
 
 /* Mobile Responsive */
+@media (min-width: 921px) and (max-width: 1210px) {
+  .top-bar { padding-inline: 1.5rem; gap: 1rem; }
+  .chapter-nav { gap: 0.85rem; margin-left: 0; }
+  .top-bar .pill-btn { padding-inline: 0.75rem; }
+}
+
+@media (min-width: 921px) and (max-width: 1040px) {
+  .top-bar { padding-inline: 1rem; }
+  .chapter-nav { gap: 0.7rem; }
+  .nav-link { font-size: 0.8rem; }
+}
+
 @media (max-width: 920px) {
   .chapter-nav {
     display: none;
@@ -990,6 +1014,11 @@ body {
 
   .bar-actions {
     gap: 0.42rem;
+  }
+
+  .blog-link {
+    padding-inline: 0.3rem;
+    font-size: 0.81rem;
   }
 
   .pill-btn {
@@ -1059,6 +1088,19 @@ body {
   .trial-row {
     grid-template-columns: 1fr;
     gap: 0.3rem;
+  }
+}
+
+@media (max-width: 420px), (min-width: 921px) and (max-width: 1040px) {
+  .top-bar .pill-play {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .play-label {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
 

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Two places to check on a lily</title>
+  <desc>Frame 09 for the pollen on the upper anther. Frame 15 for the edge of the left petal.</desc>
+  <defs>
+    <radialGradient id="ground" cx="61%" cy="57%" r="69%">
+      <stop stop-color="#354932"/>
+      <stop offset="1" stop-color="#0f1e1a"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" x2="0.95" y1="0.35" y2="0.7">
+      <stop stop-color="#94a762"/>
+      <stop offset=".24" stop-color="#d8ddbd"/>
+      <stop offset=".64" stop-color="#fffef3"/>
+      <stop offset="1" stop-color="#e8e8da"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" x2="0.2" y1="0" y2="1">
+      <stop stop-color="#72875c" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fcfbef" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" x2="0.9" y1="0" y2="0.3">
+      <stop stop-color="#81301b"/>
+      <stop offset=".52" stop-color="#e26824"/>
+      <stop offset="1" stop-color="#8b3115"/>
+    </linearGradient>
+    <pattern id="pollen" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffe992"/>
+      <circle cx="5.5" cy="5.5" r="1" fill="#62180c"/>
+    </pattern>
+    <g id="leaf">
+      <path d="M-16 0C31-1 80-74 162-84S310-42 394-26C346-9 338 19 304 33C233 62 209 99 133 71S45 23-16 0" fill="url(#petal)"/>
+      <path d="M-10 0C98 29 214-14 394-26C346-9 338 19 304 33C233 62 209 99 133 71S45 23-10 0" fill="url(#fold)"/>
+      <g fill="none" stroke="#869272" stroke-width="1.2" opacity=".32">
+        <path d="M-2 0Q142-94 327-39M5 0Q170-74 351-31M11 1Q181-45 359-28"/>
+        <path d="M0 0Q131 83 353-10M14 2Q185 97 327 8M22 2Q169 119 307 28"/>
+      </g>
+      <path d="M0 0Q75 18 286-14Q104 21 0 5" fill="#fffff9" opacity=".88"/>
+    </g>
+    <path id="tip" d="M11-38C-21-36-21 21-8 34C0 43 16 37 11 29C-4 8 4-16 20-28Q25-39 11-38"/>
+    <g id="anther">
+      <use href="#tip" fill="url(#rust)"/>
+      <use href="#tip" fill="url(#pollen)" opacity=".57"/>
+    </g>
+  </defs>
+  <path fill="url(#ground)" d="M0 0H960V540H0z"/>
+  <g transform="translate(605 318)">
+    <use href="#leaf" transform="rotate(-130) scale(1.2 1.1)"/>
+    <use href="#leaf" transform="rotate(41) scale(1.19 1.12)"/>
+    <use href="#leaf" transform="rotate(144) scale(1.52 1.14)"/>
+    <use href="#leaf" transform="rotate(-42) scale(1.38 1.34)"/>
+    <use href="#leaf" transform="rotate(-88) scale(1.14 1.18)"/>
+    <use href="#leaf" transform="rotate(-171) scale(1.12 1.19)"/>
+  </g>
+  <g fill="none" stroke="#9eae52" stroke-width="6" stroke-linecap="round">
+    <path d="M602 324Q510 260 448 115M600 323Q552 292 525 210M601 321Q553 251 322 284"/>
+    <path d="M602 323Q521 263 311 365M607 328Q475 259 332 198M605 325Q551 290 409 347"/>
+    <path d="M606 325C556 287 434 300 367 168" stroke="#7b9739" stroke-width="13"/>
+  </g>
+  <ellipse cx="365" cy="167" rx="23" ry="15" transform="rotate(-27 365 167)" fill="#a2a454"/>
+  <use href="#anther" transform="translate(452 113) rotate(12)"/>
+  <use href="#anther" transform="translate(524 207) rotate(32)"/>
+  <use href="#anther" transform="translate(327 201) rotate(-12) scale(.88)"/>
+  <use href="#anther" transform="translate(318 289) rotate(29)"/>
+  <use href="#anther" transform="translate(304 366) rotate(-85) scale(1.08)"/>
+  <use href="#anther" transform="translate(414 346) rotate(-105)"/>
+  <g id="markers" fill="none">
+    <path d="M432 95L351 54H259M198 271L122 311H87"/>
+    <circle cx="452" cy="105" r="22"/>
+    <circle cx="214" cy="260" r="19"/>
+  </g>
+  <use href="#markers" stroke="#0f1e1a" stroke-width="5" opacity=".52"/>
+  <use href="#markers" stroke="#daff79" stroke-width="2"/>
+  <g fill="#daff79" font-family="Menlo,monospace" font-size="26">
+    <text x="213" y="62">09</text>
+    <text x="42" y="320">15</text>
+  </g>
+</svg>

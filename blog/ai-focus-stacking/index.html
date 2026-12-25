@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b110e">
+  <title>Comparing focus stacks with AI at three radius settings — MacroFocus Blog</title>
+  <meta name="description" content="Ask Codex or Claude Code to compare fine hairs, eye facets or wing texture at Radius 4, 8 and 12. Includes a prompt for the MacroFocus 1.3.0 skill.">
+  <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/blog/ai-focus-stacking/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Comparing focus stacks with AI at three radius settings — MacroFocus Blog">
+  <meta property="og:description" content="Ask Codex or Claude Code to compare fine hairs, eye facets or wing texture at Radius 4, 8 and 12. Includes a prompt for the MacroFocus 1.3.0 skill.">
+  <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/blog/ai-focus-stacking/">
+  <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
+  <link rel="icon" type="image/png" href="../../assets/macrofocus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="./prompt.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../" aria-label="MacroFocus home">
+        <img class="brand-icon" src="../../assets/macrofocus.png" width="30" height="30" alt="">
+        <span class="brand-name">MacroFocus</span>
+      </a>
+      <a href="../" class="section-name">Blog</a>
+      <nav aria-label="Main">
+        <a class="overview" href="../../">Overview</a>
+        <a class="pill-btn pill-bone" href="https://apps.apple.com/app/macrofocus/id6836346236">Mac App Store <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="wrap prompt-intro">
+        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>AI workflow · 1.3.0 preview</p>
+        <h1>Which stack keeps <em>the finest hairs?</em></h1>
+        <p class="lede">A beetle’s leg can look perfectly sharp until you zoom in and find two hairs joined together. Ask Codex or Claude Code to run three stacks and show you that same spot in each one.</p>
+      </header>
+
+      <section class="wrap example" id="example" aria-labelledby="prompt-heading">
+        <figure>
+          <div class="example-art" id="example-art" data-detail="hairs">
+            <img src="../../assets/jewel-beetle.webp" width="1536" height="1024" fetchpriority="high" alt="A jewel beetle with gold hairs on the front leg, a faceted eye and a pitted green wing case">
+            <span class="viewfinder" aria-hidden="true"></span>
+          </div>
+          <figcaption>Illustration of where to look. Use your own photos for the comparison.</figcaption>
+        </figure>
+        <div>
+          <h2 id="prompt-heading">Try a comparison prompt</h2>
+          <div class="detail-choices" role="group" aria-label="Choose a detail for the prompt" hidden>
+            <button type="button" data-detail="hairs" aria-pressed="true">Leg hairs</button>
+            <button type="button" data-detail="eye" aria-pressed="false">Eye facets</button>
+            <button type="button" data-detail="wing" aria-pressed="false">Wing case</button>
+          </div>
+          <blockquote id="prompt">
+            <p>Use the MacroFocus skill to inspect the Beetle folder. Check frame count and order. Run Depth Map at Radius 8, 4 and 12 one at a time, with Smoothing 4 and the same frames and backend. Keep all three results.</p>
+            <p><span id="detail" aria-live="polite">Show me matching full-resolution crops of the front leg. Do any hairs merge or pick up a bright outline?</span> Label each crop by radius. Recommend one if you see a difference, or call it a tie. If you can’t view the crops, just give me their paths. Wait for my pick before exporting the final image.</p>
+          </blockquote>
+          <div class="prompt-actions">
+            <button id="copy" type="button" class="cta-pill cta-acid" hidden>Copy prompt</button>
+            <a class="cta-link" href="#setup">Set up the skill ↓</a>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </section>
+
+      <div class="paper">
+        <div class="wrap reading">
+          <nav class="contents" aria-label="In this guide">
+            <h2>In this guide</h2>
+            <a href="#setup">Set up the skill</a>
+            <a href="#radius">Why three radii?</a>
+            <a href="#inspect">Read the crops</a>
+            <a href="#export">Export your pick</a>
+          </nav>
+          <div class="prose">
+            <h2 id="setup">Set up the skill on your Mac</h2>
+            <p>This workflow needs the <strong>AI Integration…</strong> menu in MacroFocus 1.3.0. If you have 1.1.2, you can <a href="../first-stack/#compare">compare versions in the workbench</a> with the same radius settings.</p>
+            <ol>
+              <li>Put one sequence in a folder called <strong>Beetle</strong>. Keep RAW files separate from developed copies. Make a second, empty folder for previews and exports.</li>
+              <li>Open <strong>MacroFocus → AI Integration…</strong> and check <strong>Enable CLI</strong>. Add Beetle under <strong>Sources</strong> and the empty folder under <strong>Exports</strong>. Only grant access to folders you need. Local programs that run the CLI can use them and their subfolders.</li>
+              <li>Click <strong>Copy installation prompt</strong> and paste it into Codex or Claude Code on the same Mac. Give the assistant permission to run MacroFocus in the terminal. Check that it can see both folders and that export access is active. The CLI needs this access even for previews and retained results.</li>
+              <li>Copy the <a href="#example">comparison prompt</a> above. Change the folder name and the detail to fit your shoot. For a jumping spider, try “Follow the hairs under the front knee. Can you still see dark gaps between them?”</li>
+            </ol>
+            <p>MacroFocus does the stacking on your Mac. Your assistant may need separate permission to open previews. Check its data-sharing settings before letting it read images or paths.</p>
+            <details>
+              <summary>Can I try this without my own photos?</summary>
+              <p>Yes. Set up the skill and an export folder, skip the source folder and use the <a href="../first-stack/">built-in lily</a> instead.</p>
+              <blockquote>Use the MacroFocus skill with the built-in demo (--demo). Verify all 17 frames, then run Depth Map at Radius 8, 4 and 12 in sequence with Smoothing 4. Keep each result. Show me matching full-resolution crops of the topmost orange anther, labeled by radius. Compare the pollen texture if you can see the crops.</blockquote>
+            </details>
+
+            <h2 id="radius">Why try 8, 4 and 12?</h2>
+            <p>Depth Map looks at a neighborhood around each point to decide which frame is sharp there. Radius controls the size of that neighborhood. Imagine a single pale hair against a dark background. A small neighborhood may see only the hair. A larger one may also include a sharp ridge on the leg behind it.</p>
+            <p>Start at the default of 8. Testing 4 and 12 gives you a smaller and a larger neighborhood to compare. Keep Smoothing at 4 so you can trace any change back to Radius. If alignment fails or MacroFocus flags a large crop, review the frames in the workbench before continuing.</p>
+
+            <h2 id="inspect">Follow one hair from root to tip</h2>
+            <p>Find a hair that crosses from the leg into the dark background. Look along its length in all three crops. Does it disappear halfway? Does a second, paler contour follow the first? Check the gap to the next hair, too. A smoother outline can hide missing hairs.</p>
+            <p>Ask the assistant to point to a specific difference. If the crops cover different parts of the leg, match the joint first. If the difference is hard to see, check a sharp original before treating a bright rim as a stacking artifact. A hair can catch real light.</p>
+            <p>The assistant can comment on previews it can open. MacroFocus doesn’t score the results. When the crops look equally good, check the whole frame for changes elsewhere before picking one.</p>
+
+            <h2 id="export">Export the version you chose</h2>
+            <p>If you prefer Radius 8, you can finish with one more message.</p>
+            <blockquote>Use the retained Radius 8 result. Export a 16-bit Adobe RGB TIFF for editing and an sRGB JPEG at quality 92 for sharing. Use new filenames and tell me where you saved both files.</blockquote>
+            <p>The retained versions live in the MacroFocus cache. Export your pick before you move or clear the cache so you won’t have to run the stack again.</p>
+
+            <nav class="read-next" aria-label="More from the blog">
+              <a href="../">← All posts</a>
+              <a href="../first-stack/">Try the 17-frame lily demo →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="../../"><img class="brand-icon" src="../../assets/macrofocus.png" width="30" height="30" alt="">MacroFocus</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="https://github.com/hengfeiyang/macrofocus/issues">Product support</a>
+    </div>
+  </footer>
+</body>
+</html>
