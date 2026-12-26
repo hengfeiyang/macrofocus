@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Three details in the pinecone stack</title>
+  <desc>Look at the front scale in frame 01, the tip in frame 12 and the lower left scale in frame 19.</desc>
+  <defs>
+    <radialGradient id="ground" cx=".24" cy=".6" r=".9">
+      <stop stop-color="#334640"/><stop offset="1" stop-color="#08110f"/>
+    </radialGradient>
+    <linearGradient id="wood" x2=".3" y2="1">
+      <stop stop-color="#ce894a"/><stop offset=".45" stop-color="#75432b"/><stop offset="1" stop-color="#271815"/>
+    </linearGradient>
+    <linearGradient id="lip" x2=".84" y2=".44">
+      <stop stop-color="#fff1c7"/><stop offset=".52" stop-color="#d69c5c"/><stop offset="1" stop-color="#975329"/>
+    </linearGradient>
+    <g id="scale">
+      <path d="M-76-27Q-47 4-6 0Q43-2 78-29C67 4 45 42 8 72L-9 71Q-56 35-76-27" fill="url(#wood)" stroke="#301c13" stroke-width="3"/>
+      <path d="M-76-27Q-10-9 78-29L66-7L39 6L19 5L4 12L-35 5L-65-9Z" fill="url(#lip)"/>
+      <path d="M-74-26Q-12-6 75-28M-56-7L-17 2M24 0L53-10" fill="none" stroke="#ffe1a8" stroke-width="3" opacity=".72"/>
+      <path d="M9-16L0-7L6-3L-3 11L-20-1L-4 5M38-20L29-8L32-17" fill="#5a321e"/>
+      <path d="M-35 8L-6 42M34 8L16 31M-4 19L2 46" stroke="#a76736" stroke-width="2" opacity=".6"/>
+    </g>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h960v540H0z"/>
+  <ellipse cx="486" cy="481" rx="244" ry="17" fill="#030907" opacity=".65"/>
+  <path d="M476 95C332 123 266 232 263 359Q291 474 478 489Q664 487 698 360C704 232 617 116 476 95" fill="#2e1c15"/>
+  <g>
+    <use href="#scale" transform="translate(450 466) rotate(7) scale(.67 .27)"/>
+    <use href="#scale" transform="translate(540 456) rotate(-10) scale(.8 .37)"/>
+    <use href="#scale" transform="translate(361 435) rotate(13) scale(.84 .42)"/>
+    <use href="#scale" transform="translate(611 421) rotate(-18) scale(.88 .54)"/>
+    <use href="#scale" transform="translate(468 423) rotate(3) scale(1.18 .76)"/>
+    <use href="#scale" transform="translate(304 382) rotate(26) scale(1 .64)"/>
+    <use href="#scale" transform="translate(660 362) rotate(-27) scale(.97 .76)"/>
+    <use href="#scale" transform="translate(550 376) rotate(-10) scale(1.2 .76)"/>
+    <use href="#scale" transform="translate(388 362) rotate(13) scale(1.1 .85)"/>
+    <use href="#scale" transform="translate(303 299) rotate(31) scale(.93 .94)"/>
+    <use href="#scale" transform="translate(656 281) rotate(-36) scale(.95 .99)"/>
+    <use href="#scale" transform="translate(483 83) rotate(1) scale(.32 1.54)"/>
+    <use href="#scale" transform="translate(399 133) rotate(-28) scale(.54 1.4)"/>
+    <use href="#scale" transform="translate(554 125) rotate(28) scale(.52 1.48)"/>
+    <use href="#scale" transform="translate(339 182) rotate(-45) scale(.61 1.72)"/>
+    <use href="#scale" transform="translate(617 180) rotate(44) scale(.64 1.64)"/>
+    <use href="#scale" transform="translate(472 176) rotate(-6) scale(.74 1.38)"/>
+    <use href="#scale" transform="translate(330 240) rotate(21) scale(.94 1.18)"/>
+    <use href="#scale" transform="translate(608 232) rotate(-14) scale(1 1.22)"/>
+    <use href="#scale" transform="translate(450 236) rotate(9) scale(.95 1.35)"/>
+    <use href="#scale" transform="translate(581 311) rotate(-12) scale(1.08 1.07)"/>
+    <use href="#scale" transform="translate(382 298) rotate(17) scale(.96 1.07)"/>
+    <use href="#scale" transform="translate(477 310) rotate(-5) scale(1.13 1.37)"/>
+  </g>
+  <g fill="none" stroke="#daff99" stroke-width="3">
+    <circle cx="478" cy="304" r="34"/><path d="M512 304H734L780 258H821"/>
+    <circle cx="483" cy="84" r="34"/><path d="M449 84H145"/>
+    <circle cx="263" cy="364" r="34"/><path d="M229 364H145"/>
+  </g>
+  <g fill="#daff99" font-family="ui-monospace,monospace" font-size="36" font-weight="600" text-anchor="middle">
+    <text x="863" y="270">01</text>
+    <text x="101" y="96">12</text>
+    <text x="101" y="376">19</text>
+  </g>
+</svg>
