@@ -314,12 +314,13 @@
   // Native <dialog> Modals & Tab Switching
   const tabButtons = Array.from(document.querySelectorAll('[data-tab-btn]'));
   const tabPanels = {
+    agent: document.getElementById('panel-agent'),
     lightroom: document.getElementById('panel-lightroom'),
     specs: document.getElementById('panel-specs'),
   };
 
   function selectSpecsTab(tabName) {
-    const target = tabName === 'specs' ? 'specs' : 'lightroom';
+    const target = Object.prototype.hasOwnProperty.call(tabPanels, tabName) ? tabName : 'agent';
     tabButtons.forEach((btn) => {
       const active = btn.getAttribute('data-tab-btn') === target;
       btn.classList.toggle('is-active', active);

@@ -1,6 +1,8 @@
 # MacroFocus
 
-MacroFocus is a focus stacking app for Mac. It aligns close-ups taken at different focus distances and combines the sharpest parts of each frame into one photograph. Processing runs locally on an Apple silicon Mac with macOS 26 or later.
+**Agent-ready focus stacking for Mac — pixel-faithful optics, zero generative pixels.**
+
+MacroFocus aligns close-ups taken at different focus distances and combines the sharpest parts of each frame into one photograph, locally on an Apple silicon Mac with macOS 26 or later — interactively in the workbench, through Lightroom Classic, or via the built-in `--cli` and bundled Agent Skill.
 
 [Explore the website](https://hengfeiyang.github.io/macrofocus/) · [Mac App Store](https://apps.apple.com/app/macrofocus/id6836346236) ([中国大陆](https://apps.apple.com/cn/app/macrofocus/id6836346236)) · [Product support](https://github.com/hengfeiyang/macrofocus/issues) · [Privacy](https://hengfeiyang.github.io/macrofocus/privacy/)
 

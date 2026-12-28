@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b110e">
   <title>MacroFocus — Macro Focus Stacking for Mac</title>
-  <meta name="description" content="Combine a sequence of macro photos on your Apple silicon Mac. Scroll through the focus-stacking pipeline, compare 100% detail, and explore the Lightroom Classic plug-in.">
-  <meta property="og:title" content="MacroFocus — Macro Focus Stacking for Mac">
-  <meta property="og:description" content="Every facet in focus. Bring sharp details from across your focus bracket into a single photograph on Apple silicon.">
+  <meta name="description" content="Agent-ready focus stacking for Apple silicon Macs. Stack macro brackets locally with Metal, inspect 100% detail, automate sweeps via CLI and bundled Skill, or round-trip with Lightroom Classic.">
+  <meta property="og:title" content="MacroFocus — Agent-Ready Focus Stacking for Mac">
+  <meta property="og:description" content="Every facet in focus. Agent-ready, pixel-faithful focus stacking on Apple silicon — with Metal acceleration, Lightroom Classic round-trip, and a built-in CLI & Skill.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
   <link rel="icon" type="image/png" href="./assets/macrofocus.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -44,7 +44,7 @@
         <span class="play-icon" aria-hidden="true">▶</span>
         <span class="play-label">Autoplay</span>
       </button>
-      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog">Lightroom &amp; Specs</button>
+      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog" data-tab="agent">Agent-Ready &amp; Specs</button>
       <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">Download</button>
     </div>
   </header>
@@ -63,12 +63,12 @@
     <div class="overlay-layer">
       <!-- Chapter 01: Single Frame -->
       <section class="chapter-overlay pos-left" data-beat="0">
-        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Focus Stacking for Mac</p>
+        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Agent-Ready · For Mac</p>
         <h1 class="beat-title">Every facet<br><em>in focus.</em></h1>
-        <p class="beat-desc">The curve of an eye. The texture of a wing. One macro exposure catches only a thin slice of your subject — scroll to fuse sharp detail across your entire bracket.</p>
+        <p class="beat-desc">Fuse sharp detail across your macro bracket on Apple silicon — by hand, or via your Mac’s AI agent with zero generative pixels.</p>
         <div class="beat-actions">
           <button type="button" class="cta-pill cta-acid" data-dialog="focus-dialog">Try Focus Demo →</button>
-          <button type="button" class="cta-link" data-dialog="get-dialog">30-day export trial</button>
+          <button type="button" class="cta-link" data-dialog="specs-dialog" data-tab="agent">Agent CLI</button>
         </div>
       </section>
 
@@ -93,42 +93,43 @@
         <p class="beat-desc">Depth Map isolates the sharpest micro-contrast with Metal GPU acceleration while curbing dark edge halos. Everything runs on your Mac, adapting concurrency and checking memory budgets on large RAW stacks.</p>
       </section>
 
-      <!-- Chapter 05: 100% Detail Inspection & Lightroom Classic -->
+      <!-- Chapter 05: 100% Detail Inspection, Lightroom Classic & Agent-Ready -->
       <section class="chapter-overlay pos-left" data-beat="4">
-        <p class="eyebrow">04 · Inspect &amp; Round-Trip</p>
+        <p class="eyebrow">04 · Inspect &amp; Automate</p>
         <h2 class="beat-title">Check the<br><em>fine detail.</em></h2>
-        <p class="beat-desc">Inspect the fused stack at 100% against any source exposure. Send originals or 16-bit ProPhoto RGB TIFFs straight from Lightroom Classic and return the result to your catalog.</p>
+        <p class="beat-desc">Inspect at 100%, round-trip from Lightroom Classic, or let a local agent sweep Radius settings and pull matching crops.</p>
         <div class="beat-actions">
-          <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic Plug-in →</button>
+          <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="agent">Agent-Ready CLI →</button>
+          <button type="button" class="cta-link" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic</button>
         </div>
       </section>
 
       <!-- Chapter 06: Dual-Side Finale -->
       <section class="chapter-overlay pos-finale" data-beat="5">
         <div class="finale-specs">
+          <div class="spec-item spec-item-featured">
+            <h3>Agent-Ready CLI &amp; Skill</h3>
+            <p>Built-in <code>--cli</code>, JSON, and Skill for local agents. Zero generative pixels.</p>
+          </div>
           <div class="spec-item">
             <h3>Apple Silicon &amp; Metal</h3>
-            <p>macOS 26 or later. Metal accelerates Depth Map alignment and stacking locally on your Mac.</p>
+            <p>macOS 26+. Metal accelerates Depth Map alignment and stacking locally.</p>
           </div>
           <div class="spec-item">
-            <h3>Lightroom Classic 16.0</h3>
-            <p>Export Originals or edited 16-bit ProPhoto RGB TIFFs and return directly to your catalog.</p>
-          </div>
-          <div class="spec-item">
-            <h3>Print-Ready Masters</h3>
-            <p>Export 16-bit Adobe RGB TIFF, 32-bit floating-point DNG, and sRGB JPEG.</p>
+            <h3>Lightroom &amp; Print Masters</h3>
+            <p>Round-trip with Lightroom Classic; export 16-bit TIFF, 32-bit DNG, or JPEG.</p>
           </div>
         </div>
 
         <div class="finale-main">
-          <p class="eyebrow">MacroFocus 1.3.2 · For Mac</p>
+          <p class="eyebrow">MacroFocus 1.3.2 · Agent-Ready</p>
           <h2 class="beat-title">Try it on your<br><em>next stack.</em></h2>
-          <p class="beat-desc">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting — stacking and previews stay available.</p>
+          <p class="beat-desc">Export free for 30 days from first launch — in the app and over the built-in CLI. After that, choose an annual or lifetime unlock.</p>
           <div class="finale-btns">
             <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">Download for Mac →</button>
-            <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="specs">Tech Specs</button>
+            <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="agent">Agent CLI</button>
           </div>
-          <p class="finale-note">Version 1.3.2 is currently in Mac App Store review.</p>
+          <p class="finale-note">1.3.2 is currently in Mac App Store review.</p>
           <p class="finale-meta">
             <a href="./blog/">Blog</a>
             <span aria-hidden="true">·</span>
@@ -140,13 +141,13 @@
       </section>
     </div>
 
-    <!-- Bottom-right Darkroom Blog Dock (visible on Chapter 01, fades out on scroll) -->
-    <a class="bottom-blog-dock" id="blog-dock" href="./blog/" aria-label="Read the MacroFocus Blog: Which stack keeps the finest hairs?">
-      <span class="dock-tag"><span class="dock-dot" aria-hidden="true"></span>Blog</span>
+    <!-- Bottom-right Darkroom Agent-Ready Dock (visible on Chapter 01, fades out on scroll) -->
+    <button type="button" class="bottom-blog-dock" id="blog-dock" data-dialog="specs-dialog" data-tab="agent" aria-label="Explore Agent-Ready CLI and bundled Skill for MacroFocus">
+      <span class="dock-tag"><span class="dock-dot" aria-hidden="true"></span>Agent-Ready</span>
       <span class="dock-divider" aria-hidden="true"></span>
-      <span class="dock-text">Which stack keeps the finest hairs? <span>· 3 guides</span></span>
-      <span class="dock-action">Read →</span>
-    </a>
+      <span class="dock-text">Sweep Radius 4 / 8 / 12 &amp; pull 100% crops <span>· CLI + Skill</span></span>
+      <span class="dock-action">See how →</span>
+    </button>
 
     <!-- Bottom-left Large Italic Serif Step Counter -->
     <div class="step-counter" aria-hidden="true">
@@ -224,24 +225,61 @@
     </div>
   </dialog>
 
-  <!-- MODAL 2: Lightroom Classic Plug-in & Technical Specifications -->
+  <!-- MODAL 2: Agent-Ready, Lightroom Classic & Technical Specifications -->
   <dialog id="specs-dialog" class="modal-dialog modal-wide" aria-labelledby="specs-title">
     <div class="modal-inner">
       <div class="modal-head">
         <div>
           <p class="modal-kicker">VERSION 1.3.2 · APPLE SILICON MAC</p>
-          <h2 id="specs-title" class="modal-title">Lightroom Classic &amp; <em>Tech Specs.</em></h2>
+          <h2 id="specs-title" class="modal-title">Agent-Ready &amp; <em>Tech Specs.</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
       </div>
 
       <div class="modal-tabs" role="tablist" aria-label="Documentation tabs">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="lightroom">Lightroom Classic Plug-in</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="specs">Technical Specifications</button>
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="agent">Agent-Ready</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="lightroom">Lightroom Classic</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="specs">Tech Specs</button>
+      </div>
+
+      <!-- Tab Panel 0: Agent-Ready CLI & Skill -->
+      <div class="tab-panel" id="panel-agent" role="tabpanel">
+        <p class="modal-lead">MacroFocus ships with a built-in <code>--cli</code>, structured <code>--json</code> output, and a bundled Agent Skill. Let Claude Code, Codex, or any local terminal assistant run multi-radius sweeps and pull 100% detail crops — using the exact same deterministic optical engine as the app.</p>
+
+        <div class="agent-pillars" aria-label="Agent-Ready guarantees">
+          <span>Zero generative pixels</span>
+          <span>Explicit folder permissions</span>
+          <span>100% local on Apple silicon</span>
+        </div>
+
+        <div class="lr-grid">
+          <div class="lr-card">
+            <h3>Connect your Mac’s AI agent in 3 steps</h3>
+            <ol class="agent-steps">
+              <li><strong>Grant two folders:</strong> Open <strong>MacroFocus → AI Integration</strong>, turn on <strong>Enable CLI</strong>, and select a read-only <strong>Sources</strong> folder and an <strong>Exports</strong> folder.</li>
+              <li><strong>Install the bundled Skill:</strong> Click <strong>Copy installation prompt</strong> and paste it into Claude Code or Codex. No background server or account required.</li>
+              <li><strong>Sweep &amp; pick the sharpest crop:</strong> Ask your agent to compare Radius 4, 8, and 12 on fine hairs or eye facets, then export your chosen TIFF, DNG, or JPEG master.</li>
+            </ol>
+            <p><a class="cta-link" href="./blog/ai-focus-stacking/">Copy a ready-to-paste prompt &amp; full guide →</a></p>
+          </div>
+          <div class="lr-card">
+            <h3>Native CLI &amp; JSON pipeline</h3>
+            <pre class="cli-snippet"><code>"$MF" --cli inspect --demo \
+  --expected-frames 24 --json
+
+"$MF" --cli stack --input "$IN" \
+  --radius 4 --keep --json
+
+"$MF" --cli preview --result "$ID" \
+  --crop 100,80,320,240 \
+  --output "$OUT/r4.jpg" --json</code></pre>
+            <p class="agent-footnote"><code>MF</code> is the bundled <code>MacroFocusApp</code> binary. Works after quitting the workbench; CLI exports share your trial or unlock and write new files only.</p>
+          </div>
+        </div>
       </div>
 
       <!-- Tab Panel 1: Lightroom Classic -->
-      <div class="tab-panel" id="panel-lightroom" role="tabpanel">
+      <div class="tab-panel" id="panel-lightroom" role="tabpanel" hidden>
         <p class="modal-lead">Open MacroFocus once after installing Lightroom Classic. It sets up the plug-in and external editor preset automatically. The Mac App Store edition may ask for access to the Lightroom folder. Reopen Lightroom Classic to see the new menus.</p>
 
         <details class="troubleshoot">
@@ -280,7 +318,7 @@
           <div><dt>Large stacks</dt><dd>JPEG and TIFF thumbnails load in parallel, and RAW development scales concurrency to image size and available memory. If a sequence exceeds the memory budget, MacroFocus shows frame count, image dimensions, estimated memory, and budget before stacking.</dd></div>
           <div><dt>Cache</dt><dd>Check cache location, space used, and reclaimable space in Settings. Clear converted DNGs and temporary files, or choose another drive for new projects.</dd></div>
           <div><dt>Processing</dt><dd>Your photos stay on your Mac. Depth Map uses Metal GPU acceleration across most alignment and stacking steps, with CPU precision refinement and verification.</dd></div>
-          <div><dt>CLI &amp; AI</dt><dd>Built-in <code>--cli</code> mode and bundled skill in <strong>MacroFocus → AI Integration</strong>. Grant specific read-only source and export folders so a local assistant can test settings, save 100% crops, and export results. <a href="./blog/ai-focus-stacking/">Read the AI guide →</a></dd></div>
+          <div><dt>Agent-Ready</dt><dd>Built-in <code>--cli</code> mode, structured <code>--json</code> output, and bundled skill in <strong>MacroFocus → AI Integration</strong>. Grant specific read-only source and export folders so a local assistant can test settings, save 100% crops, and export results. <a href="./blog/ai-focus-stacking/">Read the AI guide →</a></dd></div>
           <div><dt>Export</dt><dd>16-bit Adobe RGB TIFF, 32-bit floating-point DNG, and sRGB JPEG.</dd></div>
         </dl>
       </div>
@@ -343,6 +381,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=3" defer></script>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>
