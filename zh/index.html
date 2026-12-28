@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=11">
+  <link rel="stylesheet" href="../styles.css?v=12">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -160,6 +160,15 @@
       <span id="counter-num">01</span>
       <span class="counter-sep">/</span>
       <span class="counter-total">06</span>
+    </div>
+
+    <!-- Mobile-only bottom-right chapter step controls -->
+    <div class="mobile-step-controls" aria-label="切换章节">
+      <button type="button" class="mobile-step-btn mobile-step-prev" id="mobile-prev-btn" aria-label="上一节" disabled>↑</button>
+      <button type="button" class="mobile-step-btn mobile-step-next" id="mobile-next-btn" aria-label="下一节">
+        <span id="mobile-next-label">下一节</span>
+        <span class="mobile-next-arrow" aria-hidden="true">↓</span>
+      </button>
     </div>
 
     <!-- Right-side Vertical Progress Rail (01 - 06) -->
@@ -391,6 +400,6 @@
     </div>
   </dialog>
 
-  <script src="../app.js?v=5" defer></script>
+  <script src="../app.js?v=6" defer></script>
 </body>
 </html>

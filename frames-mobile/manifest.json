@@ -1,0 +1,16 @@
+{
+  "fps": 18,
+  "width": 960,
+  "height": 540,
+  "totalFrames": 96,
+  "desktopTotalFrames": 476,
+  "keyframeIndices": [
+    0,
+    19,
+    38,
+    57,
+    76,
+    95
+  ],
+  "totalMB": 4.21
+}

@@ -39,6 +39,23 @@ body {
 
 body {
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+html.is-mobile-stage,
+body.is-mobile-stage {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.is-mobile-stage #scroll-track {
+  display: none;
+}
+
+body.is-mobile-stage .stage {
+  touch-action: none;
 }
 
 :focus-visible {
@@ -51,6 +68,7 @@ body {
   position: relative;
   width: 100%;
   height: 1150vh;
+  height: 1150svh;
   pointer-events: none;
 }
 
@@ -1341,6 +1359,11 @@ body {
   background-color: rgba(218, 255, 121, 0.24);
 }
 
+/* Mobile-only bottom-right chapter step controls (balances 01 / 06) */
+.mobile-step-controls {
+  display: none;
+}
+
 /* Mobile Responsive */
 @media (min-width: 921px) and (max-width: 1210px) {
   .top-bar { padding-inline: 1.5rem; gap: 0.9rem; }
@@ -1439,9 +1462,8 @@ body {
     transform: translate3d(0, 0, 0);
     padding: 0.95rem 1.05rem;
     border-radius: 10px;
-    background: rgba(11, 17, 14, 0.78);
-    border: 1px solid rgba(242, 243, 235, 0.12);
-    backdrop-filter: blur(10px);
+    background: rgba(11, 17, 14, 0.88);
+    border: 1px solid rgba(242, 243, 235, 0.14);
   }
 
   .chapter-overlay.pos-finale {
@@ -1452,7 +1474,6 @@ body {
     padding: 0;
     background: transparent;
     border: none;
-    backdrop-filter: none;
     align-items: flex-start;
   }
 
@@ -1461,9 +1482,58 @@ body {
     margin: 4.65rem 2.9rem 0 1rem;
     padding: 0.95rem 1.05rem;
     border-radius: 10px;
-    background: rgba(11, 17, 14, 0.82);
-    border: 1px solid rgba(242, 243, 235, 0.12);
-    backdrop-filter: blur(10px);
+    background: rgba(11, 17, 14, 0.9);
+    border: 1px solid rgba(242, 243, 235, 0.14);
+  }
+
+  .mobile-step-controls {
+    position: fixed;
+    right: 1rem;
+    bottom: clamp(1.1rem, 2.6dvh, 1.9rem);
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .mobile-step-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 243, 235, 0.18);
+    background-color: rgba(11, 17, 14, 0.88);
+    color: var(--ink-bone);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+
+  .mobile-step-prev {
+    width: 2.25rem;
+    padding: 0;
+    color: var(--ink-sage);
+  }
+
+  .mobile-step-next {
+    padding: 0 0.92rem;
+    border-color: var(--border-acid);
+    color: var(--acid);
+  }
+
+  .mobile-step-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .cache-pill {
+    bottom: 4.5rem;
+    font-size: 0.68rem;
+    padding: 0.34rem 0.78rem;
   }
 
   .beat-title {
