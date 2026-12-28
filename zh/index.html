@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-asset-base="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b110e">
+  <title>MacroFocus — 专为 Mac 打造的微距景深合成软件</title>
+  <meta name="description" content="专为 Apple 芯片 Mac 打造的原生景深合成软件，支持 Agent-Ready 命令行与技能。Metal GPU 本地加速合成，100% 检视细节，零生成式像素，并支持 Lightroom Classic 往返协作。">
+  <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/zh/">
+  <link rel="alternate" hreflang="en" href="https://hengfeiyang.github.io/macrofocus/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hengfeiyang.github.io/macrofocus/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://hengfeiyang.github.io/macrofocus/">
+  <meta property="og:title" content="MacroFocus — 专为 Mac 打造的微距景深合成软件">
+  <meta property="og:description" content="每一处微毫，纤毫毕现。Apple 芯片 Metal 本地加速，零生成式像素，支持 Lightroom Classic 往返协作与内置命令行 / Agent 技能。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/zh/">
+  <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
+  <link rel="icon" type="image/png" href="../assets/macrofocus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=10">
+</head>
+<body>
+  <!-- Top Floating Navigation Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <a href="#top" class="brand" id="brand-top" aria-label="MacroFocus 首页 — 返回第一帧">
+        <img src="../assets/macrofocus.png" width="30" height="30" alt="" class="brand-icon">
+        <span class="brand-name">MacroFocus</span>
+      </a>
+      <span class="mobile-brand-sep" aria-hidden="true"></span>
+      <a class="mobile-brand-blog" href="./blog/">博客 <span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </div>
+
+    <nav class="chapter-nav" aria-label="景深合成步骤">
+      <button type="button" class="nav-link is-active" data-chapter="0">单帧</button>
+      <button type="button" class="nav-link" data-chapter="1">焦点序列</button>
+      <button type="button" class="nav-link" data-chapter="2">对齐</button>
+      <button type="button" class="nav-link" data-chapter="3">深度图</button>
+      <button type="button" class="nav-link" data-chapter="4">检视</button>
+      <button type="button" class="nav-link" data-chapter="5">导出</button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-blog" href="./blog/">博客 <span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="bar-actions">
+      <a class="lang-switch" href="../" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+      <button type="button" class="pill-btn pill-play" id="autoplay-btn" aria-pressed="false">
+        <span class="play-icon" aria-hidden="true">▶</span>
+        <span class="play-label">自动播放</span>
+      </button>
+      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog" data-tab="agent">AI 集成与规格</button>
+      <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">下载</button>
+    </div>
+  </header>
+
+  <!-- Fixed Full-Viewport HiDPI Canvas Stage -->
+  <main class="stage" id="stage" aria-label="MacroFocus 交互式景深合成演进序列">
+    <canvas id="frame-canvas" width="1600" height="900"></canvas>
+
+    <!-- Subtle loading pill while background frames cache -->
+    <div class="cache-pill" id="cache-pill" aria-live="polite">
+      <span class="cache-dot"></span>
+      <span id="cache-text">正在加载高清序列…</span>
+    </div>
+
+    <!-- Chapter Editorial Overlays -->
+    <div class="overlay-layer">
+      <!-- Chapter 01: Single Frame -->
+      <section class="chapter-overlay pos-left" data-beat="0">
+        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Agent-Ready · 专为 Mac 打造</p>
+        <h1 class="beat-title">每一处微毫<br><em>纤毫毕现。</em></h1>
+        <p class="beat-desc">在 Apple 芯片上将整组微距焦点序列融为一张全清晰照片——可亲手微调，也可交给本机 AI 助手自动试参，零生成式像素。</p>
+        <div class="beat-actions">
+          <button type="button" class="cta-pill cta-acid" data-dialog="focus-dialog">体验焦点对比 →</button>
+          <button type="button" class="cta-link" data-dialog="specs-dialog" data-tab="agent">Agent 命令行</button>
+        </div>
+      </section>
+
+      <!-- Chapter 02: Focus Bracket -->
+      <section class="chapter-overlay pos-right" data-beat="1">
+        <p class="eyebrow">01 · 焦点序列</p>
+        <h2 class="beat-title">精选你的<br><em>每一帧。</em></h2>
+        <p class="beat-desc">拖入 RAW、DNG、TIFF、JPEG 或 PNG 焦点序列并逐帧预览。只保留从触角到鞘翅末端真正需要参与合成的清晰切片。</p>
+      </section>
+
+      <!-- Chapter 03: Sub-Pixel Alignment -->
+      <section class="chapter-overlay pos-left" data-beat="2">
+        <p class="eyebrow">02 · 配准对齐</p>
+        <h2 class="beat-title">亚像素级<br><em>精准对齐。</em></h2>
+        <p class="beat-desc">亚像素配准自动校正焦点呼吸效应与帧间轻微旋转，并借助 Metal 加速深度图匹配。若需要较大裁切，开始融合前会先由你确认构图范围。</p>
+      </section>
+
+      <!-- Chapter 04: Depth Map & Metal GPU -->
+      <section class="chapter-overlay pos-right" data-beat="3">
+        <p class="eyebrow">03 · 深度图引导与 Metal GPU</p>
+        <h2 class="beat-title">Apple 芯片<br><em>本地合成。</em></h2>
+        <p class="beat-desc">深度图引导通过 Metal GPU 加速提取每一处最锐利的微反差，同时抑制焦外边缘暗晕。全部运算留在你的 Mac 本地，面对大批量 RAW 自动调节并发并提前校验内存预算。</p>
+      </section>
+
+      <!-- Chapter 05: 100% Detail Inspection, Lightroom Classic & Agent-Ready -->
+      <section class="chapter-overlay pos-left" data-beat="4">
+        <p class="eyebrow">04 · 细节检视与自动化</p>
+        <h2 class="beat-title">100% 检视<br><em>细微纹理。</em></h2>
+        <p class="beat-desc">在 100% 放大视图下逐一核对边缘，与 Lightroom Classic 顺畅往返，或让本机 AI 助手自动扫描多组半径参数并截取同位置对比图。</p>
+        <div class="beat-actions">
+          <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="agent">Agent 命令行 →</button>
+          <button type="button" class="cta-link" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic</button>
+        </div>
+      </section>
+
+      <!-- Chapter 06: Dual-Side Finale -->
+      <section class="chapter-overlay pos-finale" data-beat="5">
+        <div class="finale-specs">
+          <div class="spec-item spec-item-featured">
+            <h3>Agent-Ready 命令行与技能</h3>
+            <p>内置 <code>--cli</code>、结构化 JSON 与内置技能，供本机 AI 助手调用，零生成式像素。</p>
+          </div>
+          <div class="spec-item">
+            <h3>Apple 芯片与 Metal</h3>
+            <p>支持 macOS 26 及以上版本，Metal 本地加速深度图对齐与景深合成。</p>
+          </div>
+          <div class="spec-item">
+            <h3>Lightroom 与母版导出</h3>
+            <p>支持 Lightroom Classic 编目回传；导出 16 位 TIFF、32 位浮点 DNG 或 JPEG。</p>
+          </div>
+        </div>
+
+        <div class="finale-main">
+          <p class="eyebrow">MacroFocus 1.3.2 · Agent-Ready</p>
+          <h2 class="beat-title">下一组微距<br><em>现在就试试。</em></h2>
+          <p class="beat-desc">首次打开即可免费导出 30 天——工作台与内置命令行共享试用。试用结束后，可按需选择按年订阅或永久解锁。</p>
+          <div class="finale-btns">
+            <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">下载 Mac 版 →</button>
+            <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="agent">Agent 命令行</button>
+          </div>
+          <p class="finale-note">1.3.2 版本目前正在 Mac App Store 审核中。</p>
+          <p class="finale-meta">
+            <a href="./blog/">博客</a>
+            <span aria-hidden="true">·</span>
+            <a href="./privacy/" target="_blank" rel="noopener">隐私政策</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">产品支持</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom-right Darkroom Agent-Ready Dock -->
+    <button type="button" class="bottom-blog-dock" id="blog-dock" data-dialog="specs-dialog" data-tab="agent" aria-label="了解 MacroFocus Agent-Ready 命令行与内置技能">
+      <span class="dock-tag"><span class="dock-dot" aria-hidden="true"></span>Agent-Ready</span>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <span class="dock-text">自动对比半径 4 / 8 / 12 并截取 100% 细节 <span>· CLI + Skill</span></span>
+      <span class="dock-action">查看用法 →</span>
+    </button>
+
+    <!-- Bottom-left Large Italic Serif Step Counter -->
+    <div class="step-counter" aria-hidden="true">
+      <span id="counter-num">01</span>
+      <span class="counter-sep">/</span>
+      <span class="counter-total">06</span>
+    </div>
+
+    <!-- Right-side Vertical Progress Rail (01 - 06) -->
+    <aside class="progress-rail" aria-label="章节进度">
+      <button type="button" class="rail-step is-active" data-chapter="0" aria-label="第 01 节：单帧">
+        <span class="rail-num">01</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="1" aria-label="第 02 节：焦点序列">
+        <span class="rail-num">02</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="2" aria-label="第 03 节：配准对齐">
+        <span class="rail-num">03</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="3" aria-label="第 04 节：深度图">
+        <span class="rail-num">04</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="4" aria-label="第 05 节：细节检视">
+        <span class="rail-num">05</span><span class="rail-dot"></span>
+      </button>
+      <button type="button" class="rail-step" data-chapter="5" aria-label="第 06 节：导出">
+        <span class="rail-num">06</span><span class="rail-dot"></span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- Native Scroll Track -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- MODAL 1: Interactive 100% Focus Comparison Study -->
+  <dialog id="focus-dialog" class="modal-dialog modal-wide" aria-labelledby="focus-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">交互式焦点对比 · 100% 放大检视</p>
+          <h2 id="focus-title" class="modal-title">凑近一点<em>细看。</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="关闭">关闭</button>
+      </div>
+
+      <p class="modal-lead">单张微距曝光只能记录极薄的一层焦面。左右拖动分隔线，对比吉丁虫局部的模拟单帧景深与合成后全清晰画面。</p>
+
+      <div class="crop-toggle" role="radiogroup" aria-label="选择检视区域">
+        <button type="button" class="crop-btn is-active" data-crop-pick="eye" aria-pressed="true">复眼</button>
+        <button type="button" class="crop-btn" data-crop-pick="wing" aria-pressed="false">鞘翅</button>
+      </div>
+
+      <figure class="study" id="focus-study" data-crop="eye">
+        <div class="study-window">
+          <div class="crop sharp" role="img" aria-label="放大后的吉丁虫景深合成细节"></div>
+          <div class="before" aria-hidden="true"><div class="crop soft"></div></div>
+          <div class="study-labels" aria-hidden="true">
+            <span>单帧</span>
+            <span>合成结果</span>
+          </div>
+          <div class="separator" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" class="divider" id="focus-divider" min="0" max="100" value="44" aria-label="调整单帧与合成结果的对比比例">
+        </div>
+        <figcaption class="study-caption">
+          <span><i>Buprestidae</i> · <span id="crop-name">复眼</span></span>
+          <span>模拟单帧浅景深对比</span>
+        </figcaption>
+      </figure>
+
+      <div class="modal-foot">
+        <a class="cta-link" href="./blog/first-stack/">体验内置 24 张松果示例 →</a>
+        <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="lightroom">Lightroom Classic 插件</button>
+        <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">下载 Mac 版 →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Agent-Ready, Lightroom Classic & Technical Specifications -->
+  <dialog id="specs-dialog" class="modal-dialog modal-wide" aria-labelledby="specs-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">版本 1.3.2 · APPLE 芯片 MAC</p>
+          <h2 id="specs-title" class="modal-title">AI 集成与<em>技术规格。</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="关闭">关闭</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="文档标签页">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="agent">AI 集成</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="lightroom">Lightroom Classic</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="specs">技术规格</button>
+      </div>
+
+      <!-- Tab Panel 0: Agent-Ready CLI & Skill -->
+      <div class="tab-panel" id="panel-agent" role="tabpanel">
+        <p class="modal-lead">MacroFocus 内置 <code>--cli</code> 命令行模式、结构化 <code>--json</code> 输出以及随应用提供的 Agent 技能。让 Claude Code、Codex 或其他本机终端助手替你批量测试不同半径并截取 100% 细节图——底层完全复用与图形界面一致的确定性光学合成引擎。</p>
+
+        <div class="agent-pillars" aria-label="Agent-Ready 保障">
+          <span>零生成式像素</span>
+          <span>显式文件夹授权</span>
+          <span>Apple 芯片 100% 本地运行</span>
+        </div>
+
+        <div class="lr-grid">
+          <div class="lr-card">
+            <h3>三步连接 Mac 上的 AI 助手</h3>
+            <ol class="agent-steps">
+              <li><strong>授权两个文件夹：</strong>打开 <strong>MacroFocus → AI 集成…</strong>，勾选<strong>启用命令行</strong>，分别选择一个只读的<strong>源照片</strong>文件夹和一个<strong>导出位置</strong>文件夹。</li>
+              <li><strong>安装内置技能：</strong>点击<strong>复制安装提示词</strong>，粘贴到 Claude Code 或 Codex 即可，无需常驻后台服务或注册账号。</li>
+              <li><strong>批量试参并挑出最锐利一版：</strong>让助手在绒毛或复眼处对比半径 4、8、12，满意后再导出 16 位 TIFF、DNG 或 JPEG 成片。</li>
+            </ol>
+            <p><a class="cta-link" href="./blog/ai-focus-stacking/">复制现成提示词并查看完整教程 →</a></p>
+          </div>
+          <div class="lr-card">
+            <h3>原生 CLI 与 JSON 流水线</h3>
+            <pre class="cli-snippet"><code>"$MF" --cli inspect --demo \
+  --expected-frames 24 --json
+
+"$MF" --cli stack --input "$IN" \
+  --radius 4 --keep --json
+
+"$MF" --cli preview --result "$ID" \
+  --crop 100,80,320,240 \
+  --output "$OUT/r4.jpg" --json</code></pre>
+            <p class="agent-footnote"><code>MF</code> 为应用包内自带的 <code>MacroFocusApp</code> 可执行文件。退出图形窗口后依然可用；CLI 导出与工作台共享试用或解锁状态，且始终只写入新文件。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 1: Lightroom Classic -->
+      <div class="tab-panel" id="panel-lightroom" role="tabpanel" hidden>
+        <p class="modal-lead">安装 Lightroom Classic 后打开一次 MacroFocus，应用会自动安装导出插件与外部编辑器预设。Mac App Store 版可能会请求访问 Lightroom 文件夹，授权后重启 Lightroom Classic 即可看到新菜单。</p>
+
+        <details class="troubleshoot">
+          <summary>没看到菜单？</summary>
+          <p>在 MacroFocus 中选择<strong>文件 → 安装 Lightroom Classic 插件…</strong>，然后重启 Lightroom Classic。如果之前手动停用过插件，请在 Lightroom 的增效工具管理器中重新启用 MacroFocus。</p>
+        </details>
+
+        <div class="lr-grid">
+          <div class="lr-card">
+            <h3>发送序列并将成片回传编目</h3>
+            <p>选中整组焦点序列，右键点击<strong>导出</strong>，在 <strong>MacroFocus</strong> 下选择预设：</p>
+            <ul>
+              <li><strong>用原片合成</strong>发送原始文件，由 MacroFocus 直接显影相机 RAW。</li>
+              <li><strong>用 Lightroom 调整后的 16 位 TIFF 合成</strong>保留你在 Lightroom 中的调色与裁切，以全尺寸 16 位 ProPhoto RGB TIFF 传入。</li>
+            </ul>
+            <p>合成完成后选择<strong>返回 Lightroom…</strong>并保存为 TIFF、DNG 或 JPEG，Lightroom 会把成片自动导入发起任务的原编目。</p>
+          </div>
+          <div class="lr-card">
+            <h3>通过「在应用程序中编辑」打开</h3>
+            <p>选择<strong>在应用程序中编辑 → MacroFocus</strong>，可将 Lightroom 生成的编辑副本一并送入同一个项目。</p>
+            <p>完成后在 MacroFocus 中使用<strong>导出所选结果…</strong>，将成片另存为独立的母版文件。</p>
+            <p><a class="cta-link" href="./blog/lightroom-classic/">哪个预设会保留我的调色？ →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: Tech Specs -->
+      <div class="tab-panel" id="panel-specs" role="tabpanel" hidden>
+        <dl class="specs-list">
+          <div><dt>运行环境</dt><dd>搭载 Apple M 系列芯片且运行 macOS 26 及以上版本的 Mac。暂不支持 Intel Mac 与 Windows 电脑。</dd></div>
+          <div><dt>直接输入</dt><dd>macOS 原生可读的 TIFF、JPEG、PNG、DNG 文件，以及经实测的 Sony ILCE-7M5 拍摄模式 ARW 文件。</dd></div>
+          <div><dt>其他 RAW</dt><dd>在「应用程序」中安装免费的 <a href="https://helpx.adobe.com/cn/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html" target="_blank" rel="noopener">Adobe DNG Converter</a>。若序列中有需要转换的 RAW，MacroFocus 会在本机转换整组文件，并在调整合成参数时复用已转换缓存。</dd></div>
+          <div><dt>实测机型</dt><dd>已配合 Adobe DNG Converter 实测 Nikon D750（NEF）、Fujifilm X-T20（RAF）与 Canon EOS R5 Mark II（CR3）的 RAW 导入、合成与导出。</dd></div>
+          <div><dt>Lightroom</dt><dd>已于 Mac 版 Lightroom Classic 16.0 实测：38 张 Sony ARW 序列以 DNG 回传原编目，调整后的 16 位 TIFF 序列以 TIFF 回传原编目。</dd></div>
+          <div><dt>合成算法</dt><dd>默认使用<strong>深度图引导</strong>，结合源边界约束重建以减轻焦外边缘暗晕。<strong>加权平均</strong>与<strong>对比度金字塔</strong>为实验选项。</dd></div>
+          <div><dt>大序列支持</dt><dd>JPEG 与 TIFF 缩略图并行加载，RAW 显影依据图像分辨率与可用内存自动调节并发。若序列超出内存预算，合成前会明确显示张数、尺寸、预估占用与本次预算。</dd></div>
+          <div><dt>缓存管理</dt><dd>可在<strong>设置</strong>中查看缓存位置、已用空间与可清理空间，一键清理转换后的 DNG 与临时文件，或为新项目指定其他磁盘。</dd></div>
+          <div><dt>本地处理</dt><dd>照片全程留在你的 Mac 本地。深度图引导的大部分对齐与合成阶段由 Metal GPU 加速，并结合 CPU 进行高精度细化与校验。</dd></div>
+          <div><dt>AI 集成</dt><dd>在 <strong>MacroFocus → AI 集成…</strong> 中启用内置 <code>--cli</code> 模式、结构化 <code>--json</code> 输出与内置技能。显式授权只读源照片与导出文件夹，即可让本机助手试参、截 100% 细节图并导出成片。<a href="./blog/ai-focus-stacking/">阅读 AI 工作流指南 →</a></dd></div>
+          <div><dt>导出格式</dt><dd>16 位 Adobe RGB TIFF、32 位浮点 DNG 以及 sRGB JPEG。</dd></div>
+        </dl>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">下载 Mac 版 →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Get MacroFocus / 30-Day Export Trial -->
+  <dialog id="get-dialog" class="modal-dialog" aria-labelledby="get-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">MAC APP STORE · 版本 1.3.2</p>
+          <h2 id="get-title" class="modal-title">下载 <em>MacroFocus</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="关闭">关闭</button>
+      </div>
+
+      <nav class="store-links" aria-label="Mac App Store 下载链接">
+        <a class="cta-pill cta-acid" href="https://apps.apple.com/cn/app/macrofocus/id6836346236" target="_blank" rel="noopener">前往中国大陆 App Store ↗</a>
+        <div class="store-regions">
+          <a class="cta-link" href="https://apps.apple.com/app/macrofocus/id6836346236" target="_blank" rel="noopener">默认地区 ↗</a>
+          <a class="cta-link" href="https://apps.apple.com/us/app/macrofocus/id6836346236" target="_blank" rel="noopener">美国区 ↗</a>
+        </div>
+      </nav>
+
+      <p class="store-note" role="note">1.3.2 版本目前正在 Mac App Store 审核中。在 Apple 审核通过前，商店页面显示的可能是上一版本。</p>
+
+      <div class="trial-highlights">
+        <div class="trial-row">
+          <span class="trial-label">支持平台</span>
+          <span class="trial-val">Apple M 系列芯片 Mac · macOS 26 及以上</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">定价方式</span>
+          <span class="trial-val">免费下载，景深合成与画面预览始终免费。</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">导出试用</span>
+          <span class="trial-val">首次打开即可免费导出 30 天。试用结束后，可选择按年订阅或永久解锁继续导出。</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">隐私保障</span>
+          <span class="trial-val">所有照片处理均在你的 Mac 本地完成。</span>
+        </div>
+      </div>
+
+      <details class="troubleshoot">
+        <summary>为什么目前仅支持 M 系列芯片 Mac？</summary>
+        <p>我日常就在 M 系列 Mac 上开发 MacroFocus，并用自己的微距实拍反复调校 GPU 渲染效果。如果要支持 Windows，就需要针对不同型号显卡做大量实机测试。目前我手头没有用于测试的 Windows 电脑，但未来并未排除推出 Windows 版本的可能。—— Hengfei</p>
+      </details>
+
+      <div class="foot-links">
+        <a href="./privacy/" target="_blank" rel="noopener">隐私政策</a>
+        <a href="https://github.com/hengfeiyang/macrofocus/issues" target="_blank" rel="noopener">产品支持</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../app.js?v=5" defer></script>
+</body>
+</html>

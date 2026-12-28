@@ -26,7 +26,25 @@
   const pParam = params.has('p') ? Number(params.get('p')) : null;
   const qaMode = params.get('qa') === '1' || frameParam !== null || pParam !== null;
 
-  const frameUrl = (idx) => `./frames/frame_${String(idx).padStart(4, '0')}.webp?v=2`;
+  const assetBase = (document.documentElement.dataset.assetBase || '.').replace(/\/+$/, '');
+  const isZh = /^zh\b/i.test(document.documentElement.lang || '');
+  const UI = isZh
+    ? {
+        autoplay: '自动播放',
+        pause: '暂停',
+        caching: (pct, n, total) => `正在缓存高清序列 ${pct}%（${n}/${total} 帧）`,
+        cropEye: '复眼',
+        cropWing: '鞘翅',
+      }
+    : {
+        autoplay: 'Autoplay',
+        pause: 'Pause',
+        caching: (pct, n, total) => `Caching HD sequence ${pct}% (${n}/${total} frames)`,
+        cropEye: 'Compound eye',
+        cropWing: 'Wing case',
+      };
+
+  const frameUrl = (idx) => `${assetBase}/frames/frame_${String(idx).padStart(4, '0')}.webp?v=2`;
 
   let images = [];
   let loaded = new Uint8Array(0);
@@ -180,7 +198,7 @@
     autoplayBtn.classList.toggle('is-playing', isPlaying);
     autoplayBtn.setAttribute('aria-pressed', String(isPlaying));
     playIcon.textContent = isPlaying ? '⏸' : '▶';
-    playLabel.textContent = isPlaying ? 'Pause' : 'Autoplay';
+    playLabel.textContent = isPlaying ? UI.pause : UI.autoplay;
     if (isPlaying) {
       if (currentFrame >= TOTAL_FRAMES - 2) {
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -269,7 +287,7 @@
         if (loadedCount >= TOTAL_FRAMES) {
           cachePill.classList.add('is-done');
         } else if (loadedCount % 12 === 0 || loadedCount < 12) {
-          cacheText.textContent = `Caching HD sequence ${pct}% (${loadedCount}/${TOTAL_FRAMES} frames)`;
+          cacheText.textContent = UI.caching(pct, loadedCount, TOTAL_FRAMES);
         }
         resolve();
       };
@@ -374,7 +392,7 @@
       btn.addEventListener('click', () => {
         const crop = btn.getAttribute('data-crop-pick') || 'eye';
         study.dataset.crop = crop;
-        if (cropName) cropName.textContent = crop === 'wing' ? 'Wing case' : 'Compound eye';
+        if (cropName) cropName.textContent = crop === 'wing' ? UI.cropWing : UI.cropEye;
         cropBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
@@ -382,6 +400,70 @@
         });
       });
     });
+  }
+
+  // Language switch & gentle Chinese locale suggestion on English homepage
+  const LANG_DISMISS_KEY = 'mf_lang_hint_dismissed';
+  const markLangDismissed = () => {
+    try {
+      sessionStorage.setItem(LANG_DISMISS_KEY, '1');
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  };
+  const isLangDismissed = () => {
+    try {
+      return sessionStorage.getItem(LANG_DISMISS_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  document.querySelectorAll('.lang-switch').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (isZh) markLangDismissed();
+    });
+  });
+
+  function setupLangHint() {
+    if (isZh) return;
+    const hint = document.getElementById('lang-hint');
+    if (!hint) return;
+
+    const forceHint = params.get('lang_hint') === '1';
+    const explicitEn = params.get('lang') === 'en';
+    if (explicitEn) markLangDismissed();
+
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    const prefersZh = langs.some((l) => /^zh\b/i.test(String(l)));
+
+    if (!forceHint && (qaMode || explicitEn || isLangDismissed() || !prefersZh)) {
+      return;
+    }
+
+    const goLink = document.getElementById('lang-hint-go');
+    if (goLink) {
+      const forward = new URLSearchParams(window.location.search);
+      forward.delete('lang_hint');
+      forward.delete('lang');
+      const qs = forward.toString();
+      if (qs) {
+        const baseHref = goLink.getAttribute('href') || './zh/';
+        goLink.setAttribute('href', `${baseHref}?${qs}`);
+      }
+    }
+
+    const closeBtn = document.getElementById('lang-hint-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        markLangDismissed();
+        hint.hidden = true;
+      });
+    }
+
+    hint.hidden = false;
   }
 
   // Expose minimal read-only state for QA verification
@@ -395,8 +477,9 @@
   });
 
   async function init() {
+    setupLangHint();
     try {
-      const res = await fetch('./frames/manifest.json', { cache: 'no-store' });
+      const res = await fetch(`${assetBase}/frames/manifest.json`, { cache: 'no-store' });
       if (res.ok) {
         const m = await res.json();
         if (Number.isFinite(m.totalFrames) && m.totalFrames > 0) TOTAL_FRAMES = m.totalFrames;

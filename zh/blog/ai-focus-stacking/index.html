@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b110e">
+  <title>哪个半径最能留住最细的绒毛？ — MacroFocus 博客</title>
+  <meta name="description" content="了解半径 4、8、12 如何影响细密绒毛、复眼小眼面与鞘翅纹理——并可按需让 Mac 上的 AI 助手自动跑完三组合成并截取 100% 对比图。">
+  <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/zh/blog/ai-focus-stacking/">
+  <link rel="alternate" hreflang="en" href="https://hengfeiyang.github.io/macrofocus/blog/ai-focus-stacking/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hengfeiyang.github.io/macrofocus/zh/blog/ai-focus-stacking/">
+  <link rel="alternate" hreflang="x-default" href="https://hengfeiyang.github.io/macrofocus/blog/ai-focus-stacking/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="哪个半径最能留住最细的绒毛？ — MacroFocus 博客">
+  <meta property="og:description" content="了解半径 4、8、12 如何影响细密绒毛、复眼小眼面与鞘翅纹理——并可按需让 Mac 上的 AI 助手自动跑完三组合成并截取 100% 对比图。">
+  <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/zh/blog/ai-focus-stacking/">
+  <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
+  <link rel="icon" type="image/png" href="../../../assets/macrofocus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles.css?v=10">
+  <link rel="stylesheet" href="../../../blog/blog.css?v=2">
+  <script src="../../../blog/ai-focus-stacking/prompt.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../" aria-label="MacroFocus 首页">
+        <img class="brand-icon" src="../../../assets/macrofocus.png" width="30" height="30" alt="">
+        <span class="brand-name">MacroFocus</span>
+      </a>
+      <a href="../" class="section-name">博客</a>
+      <nav aria-label="主导航">
+        <a class="overview" href="../../">概览</a>
+        <a class="lang-link" href="../../../blog/ai-focus-stacking/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <a class="pill-btn pill-bone" href="https://apps.apple.com/cn/app/macrofocus/id6836346236">Mac App Store <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="wrap prompt-intro">
+        <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Agent-Ready · 精细细节工作流</p>
+        <h1>哪一组参数最能留住<em>最细的绒毛？</em></h1>
+        <p class="lede">缩略预览里看起来锐利无比的虫足，放大到 100% 时却可能发现两根细绒毛糊成了一根。把半径 4、8、12 摆在一起对比就能找到答案——在 MacroFocus 1.3 及以上版本中，你还可以把这三组测试与 100% 裁切对比交给本机 AI 助手自动完成。</p>
+      </header>
+
+      <section class="wrap example" id="example" aria-labelledby="prompt-heading">
+        <figure>
+          <div class="example-art" id="example-art" data-detail="hairs">
+            <img src="../../../assets/jewel-beetle.webp" width="1536" height="1024" fetchpriority="high" alt="前足带金色绒毛、具网状复眼与点刻绿色鞘翅的吉丁虫">
+            <span class="viewfinder" aria-hidden="true"></span>
+          </div>
+          <figcaption>点选不同易错细节区域查看核对要点，或直接复制提示词用于你的实拍素材。</figcaption>
+        </figure>
+        <div>
+          <h2 id="prompt-heading">可直接粘贴的 AI 提示词</h2>
+          <div class="detail-choices" role="group" aria-label="选择要重点检查的细节" hidden>
+            <button type="button" data-detail="hairs" aria-pressed="true">前足绒毛</button>
+            <button type="button" data-detail="eye" aria-pressed="false" data-prompt="请截取三版结果同一位置的复眼 100% 细节图供我对比，重点观察小眼面之间的边界在哪一版最清晰，哪里出现了发软或重影。">复眼小眼面</button>
+            <button type="button" data-detail="wing" aria-pressed="false" data-prompt="请截取三版结果同一位置的金属鞘翅 100% 细节图供我对比，看看哪一版既保留了点刻质感，又没有在高光边缘多出一圈重影。">金属鞘翅</button>
+          </div>
+          <blockquote id="prompt">
+            <p>请使用 MacroFocus 处理我的 Beetle 文件夹。先确认整组照片顺序完整，再使用深度图引导按半径 8、4、12 各合成一次（平滑度统一保持 4，三次使用相同的参与帧），并保留全部三个版本。</p>
+            <p><span id="detail" aria-live="polite">请截取三版结果同一位置的前足 100% 细节图供我对比，重点检查细绒毛有没有粘连或出现亮边光晕。</span>按半径给每张截图命名，如果胜出者很明显请告诉我哪一版最干净，并等我确认后再导出最终成片。</p>
+          </blockquote>
+          <div class="prompt-actions">
+            <button id="copy" type="button" class="cta-pill cta-acid" data-copied="提示词已复制。" data-selected="已选中文本，请按 ⌘C 复制到剪贴板。" hidden>复制提示词</button>
+            <a class="cta-link" href="#radius">如何看懂三版差异 ↓</a>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </section>
+
+      <div class="paper">
+        <div class="wrap reading">
+          <nav class="contents" aria-label="本篇目录">
+            <h2>本篇目录</h2>
+            <a href="#radius">为什么要试半径 4、8、12？</a>
+            <a href="#inspect">如何判断细绒毛质量</a>
+            <a href="#setup">可选：让 AI 助手代跑三组测试</a>
+            <a href="#export">导出你选中的版本</a>
+          </nav>
+          <div class="prose">
+            <h2 id="radius">为什么要试半径 4、8、12？</h2>
+            <p><strong>深度图引导</strong>会在画面每个像素周围取一小块邻域，用来判断哪一张原图在这个位置最清晰。<strong>半径</strong>决定的正是这块邻域的大小。想象一根细细的金色绒毛横跨暗背景：邻域小，它只盯着这根绒毛本身；邻域大，它就可能把绒毛背后更亮的虫足边缘也一并算进来。</p>
+            <dl class="observations">
+              <div>
+                <dt>半径 8</dt>
+                <dd><strong>默认起点。</strong>对绝大多数昆虫、花卉和带纹理的外壳都能给出均衡表现。</dd>
+              </div>
+              <div>
+                <dt>半径 4</dt>
+                <dd><strong>更紧的边缘贴合。</strong>当半径 8 把纤细绒毛、触角或重叠棘刺抹软或粘连时，半径 4 往往能把它们清晰分开。</dd>
+              </div>
+              <div>
+                <dt>半径 12</dt>
+                <dd><strong>更平顺的过渡。</strong>适合面积较大、曲率平缓的表面，避免过小半径带来轻微的纹理噪点。</dd>
+              </div>
+            </dl>
+            <p>三次测试里把<strong>平滑度固定为 4</strong>，这样看到的每一处差别都明确来自半径变化。你完全可以在 MacroFocus 内用不到一分钟手动跑完三版，并通过<a href="../first-stack/#compare">结果 / 结果对比</a>查看——或者按下面的步骤交给本机 AI 助手自动完成。</p>
+
+            <h2 id="inspect">顺着一根绒毛从根部看到尖端</h2>
+            <p>找一根从主体伸向深色背景的绒毛，在三张 100% 截图里顺着它逐项核对：</p>
+            <ol>
+              <li><strong>看连续性：</strong>这根绒毛从根部到尖端是否完整连贯，还是在中途突然断掉或变虚？</li>
+              <li><strong>看重影：</strong>绒毛旁边是否多出一条若有若无的浅色平行影子？</li>
+              <li><strong>看绒毛间的暗缝：</strong>有时画面看起来“更顺滑”，其实只是两根绒毛糊在了一起、吃掉了中间原本清晰可见的深色缝隙。</li>
+              <li><strong>对照单张原片核实亮边：</strong>真实光线也会打亮绒毛或外壳边缘。先别急着把亮边判成合成光晕，切回该位置合焦的原片看一眼，确认那道光是不是原本就存在。</li>
+            </ol>
+            <p>如果三版在前足位置几乎难分高下，再缩小画面扫一眼全局——复眼轮廓、触角末端、鞘翅高光边缘——往往能看出哪一版更干净。</p>
+
+            <h2 id="setup">可选：让本机 AI 助手替你跑完三组测试</h2>
+            <p>如果你已经在 Mac 上使用 <strong>Codex</strong> 或 <strong>Claude Code</strong> 这类桌面 AI 助手，MacroFocus 1.3 及以上版本可以直接与它连接，把重复调参、截图的机械操作交给它完成。（如果你更习惯在应用窗口里亲手操作，直接跳过这一节即可——上面所有功能在图形界面里都能直接使用。）</p>
+            <ol>
+              <li><strong>准备两个文件夹：</strong>把同一组焦点序列放进一个文件夹（例如 <strong>Beetle</strong>），RAW 原片和后期导出的副本分开放；再建一个空文件夹用于存放对比截图和最终成片。</li>
+              <li><strong>开启 AI 集成：</strong>在菜单栏打开 <strong>MacroFocus → AI 集成…</strong>，勾选<strong>启用命令行</strong>。在<strong>源照片</strong>中添加素材文件夹，在<strong>导出位置</strong>中添加那个空文件夹——只授权你希望助手访问的目录。</li>
+              <li><strong>完成一次连接：</strong>点击<strong>复制安装提示词</strong>，粘贴到同一台 Mac 上的 Codex 或 Claude Code。当助手请求运行 MacroFocus 时允许执行，以便它在本地合成并把预览图写入导出文件夹。</li>
+              <li><strong>粘贴上方的测试提示词：</strong>把文件夹名和关注部位换成你的实拍素材——比如拍跳蛛时，可以写：<em>“请截取前腿膝部下方绒毛的 100% 细节图，看看每根绒毛之间的深色间隙是否依然清晰。”</em></li>
+            </ol>
+            <p>所有景深合成都在你的 Mac 本地完成。AI 助手只能看到你允许它打开的预览截图；如果你不希望把预览图发送给云端模型，请留意助手自身的隐私设置。若对齐阶段提示需要大幅裁切或某帧无法可靠对齐，建议先在 MacroFocus 窗口里目视检查原图。</p>
+            <details>
+              <summary>手头暂时没有素材，想先试跑一遍？</summary>
+              <p>完成连接并授权一个空的导出文件夹后，可以直接用应用<a href="../first-stack/">内置的 24 张松果示例</a>搭配这段提示词测试：</p>
+              <blockquote>请使用 MacroFocus 内置的 24 张松果示例，按半径 8、4、12 的顺序运行深度图引导（平滑度保持 4），并保留全部三个结果。截取左下角伸出鳞片的同一位置 100% 细节图并按半径命名，方便我检查边缘有没有双重轮廓。</blockquote>
+            </details>
+
+            <h2 id="export">导出你选中的版本</h2>
+            <p>挑定最满意的一版（例如半径 8）后，再发一句即可导出最终母版：</p>
+            <blockquote>请将半径 8 的版本导出为一张 16 位 Adobe RGB TIFF 用于后期精修，再导出一张质量 92 的 sRGB JPEG 用于分享，文件名写清楚并告诉我保存路径。</blockquote>
+            <p>对比阶段保留的多个版本属于临时工作区结果，在<strong>设置</strong>中清理临时文件前，记得先导出你选中的最终成片。</p>
+
+            <nav class="read-next" aria-label="继续阅读">
+              <a href="../">← 全部文章</a>
+              <a href="../first-stack/">用内置 24 张松果示例上手 →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="../../"><img class="brand-icon" src="../../../assets/macrofocus.png" width="30" height="30" alt="">MacroFocus</a>
+      <a href="../../privacy/">隐私政策</a>
+      <a href="https://github.com/hengfeiyang/macrofocus/issues">产品支持</a>
+    </div>
+  </footer>
+</body>
+</html>

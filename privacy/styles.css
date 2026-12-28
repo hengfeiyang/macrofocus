@@ -3,9 +3,13 @@
   --paper: #f2f3eb;
   --acid: #daff79;
   --faded: #bdc6bc;
-  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Iowan Old Style", Baskerville, Georgia, serif;
+  --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Songti SC", "STSong", Baskerville, Georgia, serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+:lang(zh) {
+  --sans: "PingFang SC", "Hiragino Sans GB", "Inter", -apple-system, "Helvetica Neue", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", Georgia, serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
@@ -51,3 +55,19 @@ nav a:hover, .footer-links a:hover { color: white; text-decoration: underline; }
   .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .footer-inner { gap: .85rem; flex-wrap: wrap; }
 }
+.lang-link {
+  padding: .36rem .82rem;
+  border: 1px solid #49574b;
+  border-radius: 2rem;
+  font-size: .84rem;
+  color: var(--faded);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lang-link:hover { border-color: var(--acid); color: var(--acid); text-decoration: none; }
+:lang(zh) h1, :lang(zh) h2 { letter-spacing: -.015em; line-height: 1.22; }
+:lang(zh) h1 em { font-style: normal; font-weight: 500; letter-spacing: .01em; }
+:lang(zh) .policy h1 { font-size: clamp(2.4rem, 4.2vw, 4.1rem); line-height: 1.15; letter-spacing: -.02em; }
+:lang(zh) .policy article p { line-height: 1.82; }
+:lang(zh) .policy article > p:first-child { font-size: 1.12rem; line-height: 1.72; }
+:lang(zh) .policy article h2 { letter-spacing: -.01em; }

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b110e">
+  <title>Lightroom Classic 中哪个预设会保留你的调色？ — MacroFocus 博客</title>
+  <meta name="description" content="分清何时发送原片 RAW、何时发送带 Lightroom 调整的 16 位 TIFF，回传时该选哪种格式，并把成片自动导入同一个 Lightroom Classic 编目。">
+  <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/zh/blog/lightroom-classic/">
+  <link rel="alternate" hreflang="en" href="https://hengfeiyang.github.io/macrofocus/blog/lightroom-classic/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hengfeiyang.github.io/macrofocus/zh/blog/lightroom-classic/">
+  <link rel="alternate" hreflang="x-default" href="https://hengfeiyang.github.io/macrofocus/blog/lightroom-classic/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lightroom Classic 中哪个预设会保留你的调色？ — MacroFocus 博客">
+  <meta property="og:description" content="分清何时发送原片 RAW、何时发送带 Lightroom 调整的 16 位 TIFF，回传时该选哪种格式，并把成片自动导入同一个 Lightroom Classic 编目。">
+  <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/zh/blog/lightroom-classic/">
+  <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/frames/frame_0095.webp">
+  <link rel="icon" type="image/png" href="../../../assets/macrofocus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles.css?v=10">
+  <link rel="stylesheet" href="../../../blog/blog.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../" aria-label="MacroFocus 首页">
+        <img class="brand-icon" src="../../../assets/macrofocus.png" width="30" height="30" alt="">
+        <span class="brand-name">MacroFocus</span>
+      </a>
+      <a href="../" class="section-name">博客</a>
+      <nav aria-label="主导航">
+        <a class="overview" href="../../">概览</a>
+        <a class="lang-link" href="../../../blog/lightroom-classic/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <a class="pill-btn pill-bone" href="https://apps.apple.com/cn/app/macrofocus/id6836346236">Mac App Store <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="wrap story-intro">
+        <div>
+          <p class="eyebrow"><span class="stack-mark" aria-hidden="true"></span>Lightroom Classic</p>
+          <h1>哪个导出预设<em>会保留你的调色？</em></h1>
+          <p class="lede">你刚把色温拉冷了一点、压住了甲虫鞘翅上的反光，还裁掉了边角一根碍眼的细枝。下面说明如何把这些调整完整带进景深合成——或者反过来，先拿原片合成，最后再一次性调色。</p>
+        </div>
+        <img src="../../../frames/frame_0095.webp" width="1600" height="900" alt="吉丁虫上方排布的一组焦点曝光序列">
+      </header>
+
+      <div class="paper">
+        <div class="wrap reading">
+          <nav class="contents" aria-label="本篇目录">
+            <h2>本篇目录</h2>
+            <a href="#send">从 Lightroom 发送序列</a>
+            <a href="#preset">两秒选对预设</a>
+            <a href="#return">将成片回传编目</a>
+            <a href="#edit-in">误用了「在应用程序中编辑」？</a>
+          </nav>
+          <div class="prose">
+            <h2 id="send">从 Lightroom Classic 发送焦点序列</h2>
+            <p>装好 Lightroom Classic 后启动一次 MacroFocus。如果 macOS 弹窗请求访问 Lightroom 文件夹，请点击允许，随后重启 Lightroom Classic，就能看到新增的导出预设。</p>
+            <p>选中同一组焦点序列的所有照片。导出前请把白平衡、曝光和裁切<strong>同步到整组照片</strong>——只调好第一张而忘了同步其余几张，是最常见的小失误。</p>
+            <p>右键点击所选照片，打开<strong>导出</strong>，找到 <strong>MacroFocus</strong> 下的两个预设。无论选哪一个，都会直接把照片送入 MacroFocus，并在合成结束后把成片一键带回当前编目。</p>
+            <details>
+              <summary>没看到 MacroFocus 导出预设？</summary>
+              <p>打开 MacroFocus，选择<strong>文件 → 安装 Lightroom Classic 插件…</strong>，再重启 Lightroom Classic。如果你之前手动禁用了它，请在 Lightroom Classic 的增效工具管理器中重新启用 MacroFocus。</p>
+            </details>
+
+            <h2 id="preset">两秒选对预设</h2>
+            <dl class="observations">
+              <div>
+                <dt>已经调过色？</dt>
+                <dd>选<strong>用 Lightroom 调整后的 16 位 TIFF 合成</strong>。适合你已经在 Lightroom 里做好白平衡、镜头校正、高光恢复或二次构图裁切的情况。</dd>
+              </div>
+              <div>
+                <dt>想合成后再调？</dt>
+                <dd>选<strong>用原片合成</strong>。适合想先基于相机原始文件直接合成，最后只在成片上做一次完整调色和影调修饰的情况。</dd>
+              </div>
+            </dl>
+
+            <h3>用 Lightroom 调整后的 16 位 TIFF 合成</h3>
+            <p>开头提到的吉丁虫例子就该选这一项。Lightroom 会先对每张照片应用你的修改照片滑块和裁切，再生成全尺寸 16 位 ProPhoto RGB TIFF 交给 MacroFocus。这样高光压制和色彩基调在合成前就已经到位。如果事后想改动前期显影滑块，只需在 Lightroom 里调完原片再重新发送一次即可。</p>
+
+            <h3>用原片合成</h3>
+            <p>如果你更希望先拿未经修改的原始文件合成、最后统一调色，就选这一项。MacroFocus 会复制原始文件并自行显影相机 RAW，因此 Lightroom 里的调色参数与裁切不会被带过来。</p>
+
+            <h2 id="return">把成片带回原编目</h2>
+            <ol>
+              <li>在 MacroFocus 中点击<strong>生成新结果</strong>，检查主体边缘——尤其是焦点呼吸导致配准自动裁去一小圈黑边后的构图。</li>
+              <li>在<strong>生成结果</strong>里选中满意的版本，点击<strong>返回 Lightroom…</strong>，起一个清晰的文件名并存到你的常用目录。</li>
+              <li>切回 Lightroom Classic，成片会自动加入你发起任务的同一个编目。（如果中途切到了别的编目，重新打开原编目即可完成导入。）</li>
+            </ol>
+
+            <h3>回传时应该选哪种文件格式？</h3>
+            <p>回传格式完全取决于你接下来打算怎么处理这张成片：</p>
+            <dl class="observations">
+              <div>
+                <dt>TIFF</dt>
+                <dd><strong>最稳妥的通用母版。</strong>16 位 Adobe RGB 文件，为 Lightroom 或 Photoshop 里的后续精修留足影调空间，且任何软件都能直接打开。</dd>
+              </div>
+              <div>
+                <dt>DNG</dt>
+                <dd><strong>最大的影调余量。</strong>导出高动态范围的线性合成主文件，适合大幅拉起阴影或压回高光。注意它是新生成的合成母版，不能撤销你在合成前已烘焙进 TIFF 的 Lightroom 调整。</dd>
+              </div>
+              <div>
+                <dt>JPEG</dt>
+                <dd><strong>即刻分享。</strong>体积小巧的 sRGB 文件，画面已经定稿、只打算发布或发送时选用。</dd>
+              </div>
+            </dl>
+
+            <h2 id="edit-in">不小心用了「在应用程序中编辑 → MacroFocus」？</h2>
+            <p><strong>在应用程序中编辑 → MacroFocus</strong> 同样可以完整合成整组照片，只是会按普通 MacroFocus 项目打开，不会出现自动回传编目的按钮。此时用<strong>文件 → 导出所选结果…</strong>保存成片，再手动导入 Lightroom 即可。下次改用右键菜单里的两个<strong>导出 → MacroFocus</strong> 预设，就能享受一键回传编目。</p>
+
+            <nav class="read-next" aria-label="继续阅读">
+              <a href="../">← 全部文章</a>
+              <a href="../ai-focus-stacking/">对比三个半径下的细密绒毛 →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="../../"><img class="brand-icon" src="../../../assets/macrofocus.png" width="30" height="30" alt="">MacroFocus</a>
+      <a href="../../privacy/">隐私政策</a>
+      <a href="https://github.com/hengfeiyang/macrofocus/issues">产品支持</a>
+    </div>
+  </footer>
+</body>
+</html>

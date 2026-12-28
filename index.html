@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#0b110e">
   <title>MacroFocus — Macro Focus Stacking for Mac</title>
   <meta name="description" content="Agent-ready focus stacking for Apple silicon Macs. Stack macro brackets locally with Metal, inspect 100% detail, automate sweeps via CLI and bundled Skill, or round-trip with Lightroom Classic.">
+  <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/">
+  <link rel="alternate" hreflang="en" href="https://hengfeiyang.github.io/macrofocus/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hengfeiyang.github.io/macrofocus/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://hengfeiyang.github.io/macrofocus/">
   <meta property="og:title" content="MacroFocus — Agent-Ready Focus Stacking for Mac">
   <meta property="og:description" content="Every facet in focus. Agent-ready, pixel-faithful focus stacking on Apple silicon — with Metal acceleration, Lightroom Classic round-trip, and a built-in CLI & Skill.">
   <meta property="og:type" content="website">
@@ -14,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -40,6 +44,7 @@
     </nav>
 
     <div class="bar-actions">
+      <a class="lang-switch" href="./zh/" lang="zh-CN" hreflang="zh-Hans" aria-label="切换至简体中文">中文</a>
       <button type="button" class="pill-btn pill-play" id="autoplay-btn" aria-pressed="false">
         <span class="play-icon" aria-hidden="true">▶</span>
         <span class="play-label">Autoplay</span>
@@ -48,6 +53,16 @@
       <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">Download</button>
     </div>
   </header>
+
+  <!-- Subtle Chinese locale suggestion pill (shown only when browser prefers Chinese) -->
+  <aside class="lang-hint" id="lang-hint" lang="zh-CN" role="region" aria-label="语言建议" hidden>
+    <span class="lang-hint-dot" aria-hidden="true"></span>
+    <span class="lang-hint-text">提供简体中文版，是否切换？</span>
+    <span class="lang-hint-actions">
+      <a class="lang-hint-go" id="lang-hint-go" href="./zh/" hreflang="zh-Hans">切换中文 →</a>
+      <button type="button" class="lang-hint-close" id="lang-hint-close" aria-label="留在英文版">×</button>
+    </span>
+  </aside>
 
   <!-- Fixed Full-Viewport HiDPI Canvas Stage -->
   <main class="stage" id="stage" aria-label="MacroFocus interactive focus-stacking studio sequence">
@@ -381,6 +396,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </body>
 </html>
