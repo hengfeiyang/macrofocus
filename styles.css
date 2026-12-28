@@ -734,10 +734,12 @@ body {
   --split: 44%;
   --origin: 24% 18%;
   --zoom: 1.9;
+  --focus-mask: radial-gradient(ellipse 14% 13% at 25% 21%, transparent 0% 42%, rgba(0, 0, 0, 0.5) 72%, #000 100%);
 }
 
 .study[data-crop="wing"] {
   --origin: 76% 62%;
+  --focus-mask: radial-gradient(ellipse 13% 16% at 50% 54%, transparent 0% 42%, rgba(0, 0, 0, 0.5) 72%, #000 100%);
 }
 
 .study-window {
@@ -768,8 +770,9 @@ body {
 }
 
 .soft {
-  filter: blur(4px);
-  mask-image: radial-gradient(ellipse at 24% 23%, transparent 0%, #000 23%);
+  filter: blur(4.5px);
+  -webkit-mask-image: var(--focus-mask);
+  mask-image: var(--focus-mask);
 }
 
 .study-labels {
