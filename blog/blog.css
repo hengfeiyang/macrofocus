@@ -28,8 +28,8 @@ img { display: block; width: 100%; height: auto; }
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 .lang-link:hover { border-color: var(--border-acid); }
-.masthead a:not(.pill-btn):hover, .footer-inner > a:hover { color: var(--acid); text-decoration: underline; }
-.masthead a.lang-link:hover { text-decoration: none; }
+.masthead a:not(.pill-btn):not(.brand):not(.lang-link):hover, .footer-inner > a:not(.brand):hover { color: var(--acid); text-decoration: underline; }
+.masthead a.lang-link:hover { color: var(--acid); }
 footer { border-top: 1px solid var(--border-subtle); }
 .footer-inner { padding-block: 2rem; gap: 1.5rem; flex-wrap: wrap; }
 .footer-inner .brand { margin-right: auto; font-weight: 600; letter-spacing: -0.035em; }
