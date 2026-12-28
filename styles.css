@@ -1512,7 +1512,7 @@ body {
   letter-spacing: -0.02em;
 }
 
-:lang(zh) .chapter-overlay {
+:lang(zh) .chapter-overlay:not(.pos-finale) {
   width: min(22vw, 296px);
 }
 
@@ -1587,7 +1587,7 @@ body {
     font-size: 0.76rem;
   }
 
-  :lang(zh) .chapter-overlay,
+  :lang(zh) .chapter-overlay:not(.pos-finale),
   :lang(zh) .pos-left,
   :lang(zh) .pos-right {
     width: auto;
