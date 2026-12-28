@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -76,21 +76,21 @@
       <section class="chapter-overlay pos-right" data-beat="1">
         <p class="eyebrow">01 · Focus Bracket</p>
         <h2 class="beat-title">Choose your<br><em>frames.</em></h2>
-        <p class="beat-desc">Drop in a focus bracket of RAW, DNG, TIFF, or PNG exposures and preview each slice. Keep the frames that span your subject from antenna to wing tip.</p>
+        <p class="beat-desc">Drop in a focus bracket of RAW, DNG, TIFF, JPEG, or PNG exposures and preview each slice. Keep the frames that span your subject from antenna to wing tip.</p>
       </section>
 
       <!-- Chapter 03: Sub-Pixel Alignment -->
       <section class="chapter-overlay pos-left" data-beat="2">
         <p class="eyebrow">02 · Alignment</p>
         <h2 class="beat-title">Aligned to<br><em>the micron.</em></h2>
-        <p class="beat-desc">CPU-driven alignment corrects focus breathing and slight rotation between exposures. If a large crop is needed, review the framing before blending begins.</p>
+        <p class="beat-desc">Sub-pixel alignment corrects focus breathing and slight rotation between exposures, using Metal to speed up Depth Map matching. If a large crop is needed, review the framing before blending begins.</p>
       </section>
 
       <!-- Chapter 04: Depth Map & Metal GPU -->
       <section class="chapter-overlay pos-right" data-beat="3">
         <p class="eyebrow">03 · Depth Map &amp; Metal GPU</p>
         <h2 class="beat-title">Blended on<br><em>Apple silicon.</em></h2>
-        <p class="beat-desc">Depth Map isolates the sharpest micro-contrast from every slice with Metal GPU acceleration. Your photos stay on your Mac, with memory-budget checks before large stacks run.</p>
+        <p class="beat-desc">Depth Map isolates the sharpest micro-contrast with Metal GPU acceleration while curbing dark edge halos. Everything runs on your Mac, adapting concurrency and checking memory budgets on large RAW stacks.</p>
       </section>
 
       <!-- Chapter 05: 100% Detail Inspection & Lightroom Classic -->
@@ -108,7 +108,7 @@
         <div class="finale-specs">
           <div class="spec-item">
             <h3>Apple Silicon &amp; Metal</h3>
-            <p>macOS 26 or later. Local CPU alignment with Metal GPU stacking acceleration.</p>
+            <p>macOS 26 or later. Metal accelerates Depth Map alignment and stacking locally on your Mac.</p>
           </div>
           <div class="spec-item">
             <h3>Lightroom Classic 16.0</h3>
@@ -121,13 +121,14 @@
         </div>
 
         <div class="finale-main">
-          <p class="eyebrow">MacroFocus 1.1.2 · For Mac</p>
+          <p class="eyebrow">MacroFocus 1.3.2 · For Mac</p>
           <h2 class="beat-title">Try it on your<br><em>next stack.</em></h2>
           <p class="beat-desc">Export free for 30 days from first launch. After that, choose an annual or lifetime unlock to keep exporting — stacking and previews stay available.</p>
           <div class="finale-btns">
             <button type="button" class="cta-pill cta-acid" data-dialog="get-dialog">Download for Mac →</button>
             <button type="button" class="cta-pill cta-ghost" data-dialog="specs-dialog" data-tab="specs">Tech Specs</button>
           </div>
+          <p class="finale-note">Version 1.3.2 is currently in Mac App Store review.</p>
           <p class="finale-meta">
             <a href="./blog/">Blog</a>
             <span aria-hidden="true">·</span>
@@ -228,7 +229,7 @@
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker">VERSION 1.1.2 · APPLE SILICON MAC</p>
+          <p class="modal-kicker">VERSION 1.3.2 · APPLE SILICON MAC</p>
           <h2 id="specs-title" class="modal-title">Lightroom Classic &amp; <em>Tech Specs.</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
@@ -275,10 +276,11 @@
           <div><dt>Other RAW</dt><dd>Install the free <a href="https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html" target="_blank" rel="noopener">Adobe DNG Converter</a> in Applications. If any RAW frame needs conversion, MacroFocus converts the whole sequence on your Mac and reuses converted files when you adjust stacking settings.</dd></div>
           <div><dt>Tested cameras</dt><dd>Tested RAW import, stacking and export with Nikon D750 (NEF), Fujifilm X-T20 (RAF) and Canon EOS R5 Mark II (CR3) using Adobe DNG Converter.</dd></div>
           <div><dt>Lightroom</dt><dd>Tested with Lightroom Classic 16.0 on Mac. A 38-frame Sony ARW stack returned to its catalog as a DNG, and a stack of adjusted TIFFs returned as a TIFF.</dd></div>
-          <div><dt>Stacking</dt><dd>Depth Map by default. Weighted Average and Contrast Pyramid are experimental.</dd></div>
-          <div><dt>Large stacks</dt><dd>If a sequence exceeds the memory budget, MacroFocus shows frame count, image dimensions, estimated memory, and budget before stacking.</dd></div>
+          <div><dt>Stacking</dt><dd>Depth Map by default, with source-bounded reconstruction to reduce dark halos along defocused edges. Weighted Average and Contrast Pyramid are experimental.</dd></div>
+          <div><dt>Large stacks</dt><dd>JPEG and TIFF thumbnails load in parallel, and RAW development scales concurrency to image size and available memory. If a sequence exceeds the memory budget, MacroFocus shows frame count, image dimensions, estimated memory, and budget before stacking.</dd></div>
           <div><dt>Cache</dt><dd>Check cache location, space used, and reclaimable space in Settings. Clear converted DNGs and temporary files, or choose another drive for new projects.</dd></div>
-          <div><dt>Processing</dt><dd>Your photos stay on your Mac. The CPU aligns the frames, and Metal GPU acceleration is available for stacking.</dd></div>
+          <div><dt>Processing</dt><dd>Your photos stay on your Mac. Depth Map uses Metal GPU acceleration across most alignment and stacking steps, with CPU precision refinement and verification.</dd></div>
+          <div><dt>CLI &amp; AI</dt><dd>Built-in <code>--cli</code> mode and bundled skill in <strong>MacroFocus → AI Integration</strong>. Grant specific read-only source and export folders so a local assistant can test settings, save 100% crops, and export results. <a href="./blog/ai-focus-stacking/">Read the AI guide →</a></dd></div>
           <div><dt>Export</dt><dd>16-bit Adobe RGB TIFF, 32-bit floating-point DNG, and sRGB JPEG.</dd></div>
         </dl>
       </div>
@@ -294,7 +296,7 @@
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker">MAC APP STORE · VERSION 1.1.2</p>
+          <p class="modal-kicker">MAC APP STORE · VERSION 1.3.2</p>
           <h2 id="get-title" class="modal-title">Download <em>MacroFocus</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="Close">Close</button>
@@ -307,6 +309,8 @@
           <a class="cta-link" href="https://apps.apple.com/us/app/macrofocus/id6836346236" target="_blank" rel="noopener">United States ↗</a>
         </div>
       </nav>
+
+      <p class="store-note" role="note">Version 1.3.2 is currently in Mac App Store review. The store link may show the previous release until Apple approves the update.</p>
 
       <div class="trial-highlights">
         <div class="trial-row">
