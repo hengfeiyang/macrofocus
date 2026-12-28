@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b110e">
-  <title>MacroFocus — 专为 Mac 打造的微距景深合成软件</title>
-  <meta name="description" content="专为 Apple 芯片 Mac 打造的原生景深合成软件，支持 Agent-Ready 命令行与技能。Metal GPU 本地加速合成，100% 检视细节，零生成式像素，并支持 Lightroom Classic 往返协作。">
+  <title>MacroFocus — 专为 Mac 打造的 Agent-Ready 景深合成软件</title>
+  <meta name="description" content="专为 Apple 芯片 Mac 打造的 Agent-Ready 光学景深合成软件。内置 --cli 与 Agent 技能、Metal GPU 本地加速、100% 细节检视、零生成式像素，并支持 Lightroom Classic 往返协作。">
   <link rel="canonical" href="https://hengfeiyang.github.io/macrofocus/zh/">
   <link rel="alternate" hreflang="en" href="https://hengfeiyang.github.io/macrofocus/">
   <link rel="alternate" hreflang="zh-Hans" href="https://hengfeiyang.github.io/macrofocus/zh/">
   <link rel="alternate" hreflang="x-default" href="https://hengfeiyang.github.io/macrofocus/">
-  <meta property="og:title" content="MacroFocus — 专为 Mac 打造的微距景深合成软件">
-  <meta property="og:description" content="每一处，纤毫毕现。Apple 芯片 Metal 本地加速，零生成式像素，支持 Lightroom Classic 往返协作与内置命令行 / Agent 技能。">
+  <meta property="og:title" content="MacroFocus — 专为 Mac 打造的 Agent-Ready 景深合成软件">
+  <meta property="og:description" content="每一处，纤毫毕现。专为 Apple 芯片打造的 Agent-Ready 光学景深合成——Metal 本地加速、零生成式像素、内置命令行与 Agent 技能，并支持 Lightroom Classic 往返协作。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hengfeiyang.github.io/macrofocus/zh/">
   <meta property="og:image" content="https://hengfeiyang.github.io/macrofocus/assets/jewel-beetle.webp">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=10">
+  <link rel="stylesheet" href="../styles.css?v=11">
 </head>
 <body>
   <!-- Top Floating Navigation Bar -->
@@ -50,7 +50,7 @@
         <span class="play-icon" aria-hidden="true">▶</span>
         <span class="play-label">自动播放</span>
       </button>
-      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog" data-tab="agent">AI 集成与规格</button>
+      <button type="button" class="pill-btn pill-ghost" data-dialog="specs-dialog" data-tab="agent">Agent-Ready 与规格</button>
       <button type="button" class="pill-btn pill-bone" data-dialog="get-dialog">下载</button>
     </div>
   </header>
@@ -237,13 +237,13 @@
       <div class="modal-head">
         <div>
           <p class="modal-kicker">版本 1.3.2 · APPLE 芯片 MAC</p>
-          <h2 id="specs-title" class="modal-title">AI 集成与<em>技术规格。</em></h2>
+          <h2 id="specs-title" class="modal-title">Agent-Ready 与<em>技术规格。</em></h2>
         </div>
         <button type="button" class="modal-close" data-close aria-label="关闭">关闭</button>
       </div>
 
       <div class="modal-tabs" role="tablist" aria-label="文档标签页">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="agent">AI 集成</button>
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="agent">Agent-Ready</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="lightroom">Lightroom Classic</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="specs">技术规格</button>
       </div>
@@ -324,7 +324,7 @@
           <div><dt>大序列支持</dt><dd>JPEG 与 TIFF 缩略图并行加载，RAW 显影依据图像分辨率与可用内存自动调节并发。若序列超出内存预算，合成前会明确显示张数、尺寸、预估占用与本次预算。</dd></div>
           <div><dt>缓存管理</dt><dd>可在<strong>设置</strong>中查看缓存位置、已用空间与可清理空间，一键清理转换后的 DNG 与临时文件，或为新项目指定其他磁盘。</dd></div>
           <div><dt>本地处理</dt><dd>照片全程留在你的 Mac 本地。深度图引导的大部分对齐与合成阶段由 Metal GPU 加速，并结合 CPU 进行高精度细化与校验。</dd></div>
-          <div><dt>AI 集成</dt><dd>在 <strong>MacroFocus → AI 集成…</strong> 中启用内置 <code>--cli</code> 模式、结构化 <code>--json</code> 输出与内置技能。显式授权只读源照片与导出文件夹，即可让本机助手试参、截 100% 细节图并导出成片。<a href="./blog/ai-focus-stacking/">阅读 AI 工作流指南 →</a></dd></div>
+          <div><dt>Agent-Ready</dt><dd>在 <strong>MacroFocus → AI 集成…</strong> 中启用内置 <code>--cli</code> 模式、结构化 <code>--json</code> 输出与内置技能。显式授权只读源照片与导出文件夹，即可让本机助手试参、截 100% 细节图并导出成片。<a href="./blog/ai-focus-stacking/">阅读 Agent-Ready 指南 →</a></dd></div>
           <div><dt>导出格式</dt><dd>16 位 Adobe RGB TIFF、32 位浮点 DNG 以及 sRGB JPEG。</dd></div>
         </dl>
       </div>
@@ -368,6 +368,10 @@
         <div class="trial-row">
           <span class="trial-label">导出试用</span>
           <span class="trial-val">首次打开即可免费导出 30 天。试用结束后，可选择按年订阅或永久解锁继续导出。</span>
+        </div>
+        <div class="trial-row">
+          <span class="trial-label">Agent-Ready</span>
+          <span class="trial-val">内置 <code>--cli</code>、<code>--json</code> 与 Agent 技能，供本机 AI 助手直接调用，零生成式像素。</span>
         </div>
         <div class="trial-row">
           <span class="trial-label">隐私保障</span>
